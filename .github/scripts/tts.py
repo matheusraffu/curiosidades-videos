@@ -39,7 +39,7 @@ def pick_voice():
 def pick_model():
     mid = os.environ.get("MODEL_ID", "").strip()
     if mid:
-        return [mid]
+        return list(dict.fromkeys([mid, "eleven_v3", "eleven_multilingual_v2"]))
     hint = (os.environ.get("MODEL_HINT") or "v4").lower()
     order = []
     try:
@@ -62,8 +62,12 @@ if not KEY:
     msg = "ELEVENLABS_API_KEY secret is missing (Settings -> Secrets and variables -> Actions)"
     pathlib.Path("narration/ERRORS.txt").write_text(msg + "\n", encoding="utf-8")
     sys.exit(msg)
-voice = pick_voice()
-models = pick_model()
+try:
+    voice = pick_voice()
+    models = pick_model()
+except Exception as e:
+    pathlib.Path("narration/ERRORS.txt").write_text(f"{e}\n", encoding="utf-8")
+    sys.exit(str(e))
 print("voice:", voice["name"], voice["voice_id"], "| models to try:", models)
 
 failed = []

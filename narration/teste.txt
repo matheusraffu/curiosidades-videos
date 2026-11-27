@@ -1,1 +1,1 @@
-[curious] Teste rápido da narração automática.
+[curious] Teste rápido da narração automática, com a voz do canal.

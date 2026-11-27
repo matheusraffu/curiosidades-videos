@@ -20,8 +20,8 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           VOICE_NAME: ${{ vars.VOICE_NAME || 'Matheus' }}
-          VOICE_ID: ${{ vars.VOICE_ID }}
-          MODEL_ID: ${{ vars.MODEL_ID }}
+          VOICE_ID: ${{ vars.VOICE_ID || '9MtC1aeHb03H4GqVjiff' }}
+          MODEL_ID: ${{ vars.MODEL_ID || 'eleven_v4' }}
           MODEL_HINT: ${{ vars.MODEL_HINT || 'v4' }}
         run: python3 .github/scripts/tts.py
       - name: Commit audio (and ERRORS.txt when something failed)
