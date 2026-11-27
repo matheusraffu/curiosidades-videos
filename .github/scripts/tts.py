@@ -10,7 +10,9 @@ import json, os, pathlib, sys, time, urllib.error, urllib.request
 
 KEY = os.environ.get("ELEVENLABS_API_KEY", "").strip()
 if not KEY:
-    sys.exit("ELEVENLABS_API_KEY secret is missing (Settings -> Secrets and variables -> Actions)")
+    msg = "ELEVENLABS_API_KEY secret is missing (Settings -> Secrets and variables -> Actions)"
+    pathlib.Path("narration/ERRORS.txt").write_text(msg + "\n", encoding="utf-8")
+    sys.exit(msg)
 API = "https://api.elevenlabs.io/v1"
 
 
