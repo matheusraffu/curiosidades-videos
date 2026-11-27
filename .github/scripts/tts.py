@@ -9,10 +9,6 @@ Settings: stability 0.5, similarity 0.75 (the same used in the ElevenLabs site).
 import json, os, pathlib, sys, time, urllib.error, urllib.request
 
 KEY = os.environ.get("ELEVENLABS_API_KEY", "").strip()
-if not KEY:
-    msg = "ELEVENLABS_API_KEY secret is missing (Settings -> Secrets and variables -> Actions)"
-    pathlib.Path("narration/ERRORS.txt").write_text(msg + "\n", encoding="utf-8")
-    sys.exit(msg)
 API = "https://api.elevenlabs.io/v1"
 
 
@@ -58,14 +54,18 @@ def pick_model():
     return order
 
 
+pathlib.Path("narration/ERRORS.txt").unlink(missing_ok=True)
+todo = [p for p in sorted(pathlib.Path("narration").glob("*.txt")) if not p.with_suffix(".mp3").exists()]
+if not todo:
+    sys.exit(print("nothing to do"))
+if not KEY:
+    msg = "ELEVENLABS_API_KEY secret is missing (Settings -> Secrets and variables -> Actions)"
+    pathlib.Path("narration/ERRORS.txt").write_text(msg + "\n", encoding="utf-8")
+    sys.exit(msg)
 voice = pick_voice()
 models = pick_model()
 print("voice:", voice["name"], voice["voice_id"], "| models to try:", models)
 
-pathlib.Path("narration/ERRORS.txt").unlink(missing_ok=True)
-todo = [p for p in sorted(pathlib.Path("narration").glob("*.txt")) if not p.with_suffix(".mp3").exists()]
-if not todo:
-    print("nothing to do")
 failed = []
 for p in todo:
     text = p.read_text(encoding="utf-8").strip()
