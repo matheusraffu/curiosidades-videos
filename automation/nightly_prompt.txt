@@ -2,7 +2,7 @@ Rotina da madrugada do perfil Curiosidades Assistidas (Instagram @curiosidadesas
 
 1. Anexe o repositório com add_repo (owner matheusraffu, repo curiosidades-videos, access push) e rode o comando de clone que ele devolver.
 2. Siga a skill curiosidades-shorts. Se ela não estiver disponível, leia automation/SKILL.md e pipeline/PIPELINE.md do repositório e siga os dois.
-3. Objetivo: até 2 vídeos novos e inéditos (60 a 70 s, legendados, com o começo prendendo a atenção), agendados no Metricool para hoje nos 2 horários de maior volume de cada rede (pelo menos 3 h entre eles, sem usar horário já ocupado por outro post). Faça só quantos vídeos couberem nos horários livres.
+3. Objetivo: até 2 vídeos novos e inéditos (60 a 70 s, legendados, com o começo prendendo a atenção), agendados no Metricool para hoje nos 2 horários de maior volume de cada rede (pelo menos 3 h entre eles, sem usar horário já ocupado por outro post). No máximo 2 posts por dia em cada rede, contando os que já estão agendados ou publicados nesse dia: faça só quantos vídeos couberem.
 4. Faça o roteiro e a narração do primeiro vídeo antes de montar qualquer cena: se a narração falhar (por exemplo, falta o segredo ELEVENLABS_API_KEY), pare tudo e avise.
 5. Não extrapole o limite de uso: reaproveite cenários, personagens e cartões das referências; se a execução estiver ficando longa, publique 1 vídeo bem feito e explique.
 6. Nunca edite nem apague posts já publicados. Nunca leia, mostre ou manipule chaves de API.

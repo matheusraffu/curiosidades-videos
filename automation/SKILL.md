@@ -26,9 +26,9 @@ workspace na nuvem, no repositório do GitHub e no conector do Metricool. Fale c
 
 ## Uma execução
 1. **Horários primeiro.** Para o dia que vai ser preenchido (a rotina da madrugada preenche o próprio dia), chame
-   `getScheduledPosts` e `getBestTimeToPostByNetwork` para instagram e tiktok. Em cada rede, os horários são as duas
-   horas de maior volume do dia, com pelo menos 3 h entre elas e ainda livres. Vídeos a fazer = pares de horários
-   livres (no máximo 2). Nenhum → pare.
+   `getScheduledPosts` e `getBestTimeToPostByNetwork` para instagram e tiktok. Em cada rede, os horários do dia são as duas
+   horas de maior volume, com pelo menos 3 h entre elas. No máximo 2 posts por dia em cada rede, contando os já
+   agendados ou publicados nesse dia. Vídeos a fazer = horários que sobram (no máximo 2). Nenhum → pare.
 2. **Orçamento.** Nunca estoure o limite de uso: reaproveite cenários, personagens e cartões das referências; 25 a 35
    planos por filme; só renderize de novo os planos que mudaram; se estiver ficando longo, termine e publique 1 vídeo
    bem feito e explique.
