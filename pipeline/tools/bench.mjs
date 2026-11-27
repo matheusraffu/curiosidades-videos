@@ -1,0 +1,17 @@
+import { chromium } from "/opt/node-tools/node_modules/playwright/index.mjs";
+import path from "node:path";
+const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files", "--host-resolver-rules=MAP * ^NOTFOUND"] });
+const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+await page.goto("file://" + path.resolve("web/index.html"));
+await page.waitForFunction("window.ready === true", null, { timeout: 120000 });
+const time = async (label, frames) => { const t = Date.now(); for (const f of frames) await page.evaluate(`renderFrame(${f})`); console.log(label, ((Date.now() - t) / frames.length).toFixed(0), "ms/f"); };
+const fr = [300, 301, 302, 303];
+await page.evaluate("renderFrame(299)");
+await time("msaa4", fr);
+await page.evaluate("__dbg.composer.multisampling = 2");
+await page.evaluate("renderFrame(299)");
+await time("msaa2", fr);
+await page.evaluate("__dbg.composer.multisampling = 0");
+await page.evaluate("renderFrame(299)");
+await time("msaa0", fr);
+await browser.close();

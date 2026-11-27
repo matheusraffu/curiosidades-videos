@@ -1,0 +1,11 @@
+import { chromium } from "/opt/node-tools/node_modules/playwright/index.mjs";
+import fs from "node:fs"; import path from "node:path";
+const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--allow-file-access-from-files", "--host-resolver-rules=MAP * ^NOTFOUND"] });
+const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+page.on("pageerror", (e) => console.log("PAGEERROR", e.message));
+await page.goto("file://" + path.resolve("web/index.html"));
+await page.waitForFunction("window.ready === true", null, { timeout: 120000 });
+const tl = await page.evaluate("TIMELINE");
+fs.writeFileSync("work/timeline.json", JSON.stringify(tl, null, 1));
+console.log(JSON.stringify(tl.cues), tl.total, tl.shots.map(s => `${s.id}:${s.set}:${s.fa}-${s.fb}`).join(" "));
+await browser.close();

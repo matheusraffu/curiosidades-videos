@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:transparent}</style></head><body>
+<canvas id="c" width="2000" height="1280"></canvas>
+<script type="module">
+import { Pen, fxScore } from "./src/toonx.js";
+for (const [w, f] of [["400", "nunito-sans-latin-400-normal.woff2"], ["700", "nunito-sans-latin-700-normal.woff2"]]) { const ff = new FontFace("Nunito Sans", `url(./fonts/${f})`, { weight: w }); document.fonts.add(await ff.load()); }
+const g = document.getElementById("c").getContext("2d"); g.scale(2, 2);
+fxScore(new Pen(g), { head: "MADAGASCAR · 2002", l: 149, r: 0 });
+window.done = true;
+</script></body></html>

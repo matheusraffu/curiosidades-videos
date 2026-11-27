@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#9fbf7a}</style></head><body>
+<canvas id="c" width="2400" height="2200"></canvas>
+<script type="module">
+import { Pen, bodyFront, bodySide, fxScore, fxMap, fxTactic, fxWatch, fxNews, fxPlaque, fx1885, fxRecord, fxScot, fxStamp2, fxRibbon, fxQ, fxPriii, fxGol, fxMGFlag, fxBall, fxTrophy, fxPopcorn } from "./src/toonx.js";
+const ff = new FontFace("Nunito Sans", "url(./fonts/nunito-sans-latin-700-normal.woff2)", { weight: "700" }); document.fonts.add(await ff.load());
+const g = document.getElementById("c").getContext("2d"), p = new Pen(g);
+const RED = { shirt: "#d93b3b", shorts: "#f4f1ea", socks: "#d93b3b", numCol: "#ffffff", collar: "#f4f1ea" };
+const GRN = { shirt: "#2fa35a", shorts: "#f4f1ea", socks: "#2fa35a", numCol: "#f4cf3a", collar: "#f4cf3a" };
+const REF = { shirt: "#24262e", shorts: "#24262e", socks: "#24262e", collar: "#f4f1ea", num: null };
+const GK = { shirt: "#f2c14e", shorts: "#1f2a44", socks: "#f2c14e", gloves: "#ffffff", longSleeve: true, num: 1, numCol: "#1f2a44" };
+const pl = (kit, num, skin, hair, extra = {}) => ({ jacket: kit.shirt, pants: kit.shorts, boots: "#2a2a30", hat: "hair", hair, skin, kit: { ...kit, num: num ?? kit.num }, ...extra });
+const cells = [
+  ["F", pl(RED, 7, "#b07a52", "#1e1410"), { expr: "smug", mode: "stand" }],
+  ["F", pl(GRN, 9, "#8d5a3b", "#1e1410"), { expr: "confused", arms: "shrug" }],
+  ["F", pl(REF, null, "#c99067", "#2b1d16"), { expr: "whistle", arms: "whistle" }],
+  ["F", pl(GK, 1, "#d9a07c", "#2b1d16"), { expr: "grin", arms: "wave2", wave: 0.5 }],
+  ["F", pl({ ...RED, captain: true }, 10, "#a06a46", "#1e1410"), { expr: "sad", arms: "cross" }],
+  ["F", pl(GRN, 5, "#c99067", "#2b1d16"), { expr: "cheer", arms: "trophy" }],
+  ["F", pl(REF, null, "#c99067", "#2b1d16"), { expr: "stern", arms: "point", pointAng: 0.5 }],
+  ["F", pl(GRN, 4, "#b07a52", "#1e1410"), { expr: "cheer", arms: "cheer", armK: 1 }],
+  ["S", pl(RED, 7, "#b07a52", "#1e1410"), { mode: "kick", pose: 0, expr: "smug" }],
+  ["S", pl(RED, 7, "#b07a52", "#1e1410"), { mode: "kick", pose: 0.42, expr: "angry" }],
+  ["S", pl(RED, 7, "#b07a52", "#1e1410"), { mode: "kick", pose: 1, expr: "grin" }],
+  ["S", pl(GRN, 9, "#8d5a3b", "#1e1410"), { mode: "march", phase: 0.2, stride: 1.4, expr: "neutral" }],
+  ["F", { jacket: "#a8322a", pants: "#2a2d35", boots: "#1e1e22", hat: "cap", cap: "#d93b3b", hair: "#4a4a50", skin: "#b07a52", build: "stout", buttons: "#f4f1ea" }, { expr: "smug", arms: "point", pointAng: -0.3 }],
+  ["F", pl(GRN, 3, "#e0b08a", "#2b1d16"), { expr: "yawn", mode: "sit" }],
+  ["F", pl(RED, 2, "#8d5a3b", "#1e1410"), { expr: "wink" }],
+  ["F", pl(RED, 11, "#c99067", "#1e1410"), { expr: "bored", arms: "hips" }],
+];
+cells.forEach(([v, o, opts], i) => {
+  const x = (i % 8) * 300, y = Math.floor(i / 8) * 520;
+  g.save(); g.translate(x, y); g.scale(0.5, 0.5);
+  (v === "F" ? bodyFront : bodySide)(p, o, { seed: 3 + i, light: -2.1, ...opts });
+  g.restore();
+});
+const card = (fn, x, y, w, h, s) => { g.save(); g.translate(x, y); g.scale(s, s); fn(p); g.restore(); };
+card((p) => fxScore(p, { head: "2002", l: 149, r: 0, clock: "90'" }), 0, 1050, 0, 0, 0.42);
+card((p) => fxMap(p, 1, 1, 0), 430, 1050, 0, 0, 0.4);
+card((p) => fxTactic(p, 1), 720, 1050, 0, 0, 0.38);
+card((p) => fxWatch(p, 36, 1), 1000, 1050, 0, 0, 0.38);
+card((p) => fxNews(p), 1290, 1050, 0, 0, 0.38);
+card((p) => fxPlaque(p, 1), 1570, 1050, 0, 0, 0.38);
+card((p) => fx1885(p, 1), 1850, 1050, 0, 0, 0.38);
+card((p) => fxRecord(p, 1), 0, 1450, 0, 0, 0.38);
+card((p) => fxScot(p, 0.5, 1), 300, 1450, 0, 0, 0.38);
+card((p) => fxStamp2(p, "SUSPENSO", "3 ANOS"), 600, 1500, 0, 0, 0.4);
+card((p) => fxRibbon(p), 920, 1500, 0, 0, 0.4);
+card((p) => fxQ(p), 1340, 1500, 0, 0, 0.5);
+card((p) => fxPriii(p), 1460, 1500, 0, 0, 0.5);
+card((p) => fxGol(p), 1760, 1500, 0, 0, 0.5);
+card((p) => fxMGFlag(p, 0.5), 600, 1700, 0, 0, 0.5);
+card((p) => fxBall(p, 0.3), 980, 1700, 0, 0, 0.7);
+card((p) => fxTrophy(p), 1140, 1700, 0, 0, 0.8);
+card((p) => fxPopcorn(p, 0.5), 1400, 1700, 0, 0, 0.6);
+card((p) => fxScore(p, { head: "RODADA ANTERIOR", l: 2, r: 2, clock: "90'" }), 1700, 1720, 0, 0, 0.42);
+window.done = true;
+</script></body></html>
