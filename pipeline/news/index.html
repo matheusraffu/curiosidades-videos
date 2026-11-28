@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Anton"; src: url("../web/fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "Crimson Text"; font-weight: 700; src: url("../web/fonts/CrimsonText-Bold.ttf"); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070A14; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #070A14;
+  font-family: "Inter", sans-serif; color: #F5F7FF; }
+.abs { position: absolute; }
+.layer { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 760px; display: none; }
+.big { font-family: "Anton"; line-height: 0.92; letter-spacing: 1px; white-space: nowrap; text-transform: uppercase; }
+.k { font-family: "Inter"; font-weight: 900; text-transform: uppercase; letter-spacing: 4px; white-space: nowrap; }
+.tag { font-family: "Inter"; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; padding: 14px 28px 13px;
+  border-radius: 999px; white-space: nowrap; box-shadow: 0 14px 40px rgba(0,0,0,0.45); display: flex; align-items: center; gap: 14px; }
+.tdot { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+.stamp { font-family: "Anton"; text-transform: uppercase; white-space: nowrap; letter-spacing: 5px; line-height: 1.04;
+  padding: 10px 38px 4px; border: 12px solid; border-radius: 22px; }
+.card { background: rgba(16, 23, 44, 0.92); border: 2px solid rgba(255,255,255,0.09); border-radius: 34px;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.55); }
+.paper { background: #F4EFE4; color: #15161c; border-radius: 10px; box-shadow: 0 40px 90px rgba(0,0,0,0.6); }
+.chart svg { overflow: visible; }
+.glowtxt { text-shadow: 0 0 40px currentColor; }
+.outline { color: transparent; -webkit-text-stroke: 3px rgba(255,255,255,0.075); }
+.src { font-family: "Inter"; font-weight: 600; font-size: 26px; letter-spacing: 1px; color: rgba(225,232,255,0.62); white-space: nowrap; }
+</style></head>
+<body><div id="stage"></div>
+<script type="module" src="main.js"></script>
+</body></html>
