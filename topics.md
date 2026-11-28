@@ -8,3 +8,5 @@
 | 2026-11-27 | Vincenzo Peruggia e o roubo da Mona Lisa (Louvre, 1911) | mona-lisa |
 | 2026-11-28 | O roubo da taça Jules Rimet (achada por um cachorro em 1966, roubada da CBF em 1983) | taca-do-tri |
 | 2026-11-28 | "A Guerra dos Mundos" (1938): o pânico do rádio que foi exagero dos jornais | guerra-dos-mundos |
+| 2026-11-29 | Barbados x Granada (1994): o gol contra de propósito por causa do gol de ouro que valia dois | gol-contra |
+| 2026-11-29 | A fuga de Alcatraz (1962): cabeças falsas, colheres e um bote de capas de chuva | fuga-de-alcatraz |

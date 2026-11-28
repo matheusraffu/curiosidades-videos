@@ -2,12 +2,15 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
-`references/taca-do-tri/` and `references/guerra-dos-mundos/` (story.js with the per-place dissolves and stamps sized to
+`references/gol-contra/` (the 149-a-0 stadium re-dressed: football kits, the scoreboard with team colours and names, own goals,
+the golden goal) and `references/fuga-de-alcatraz/` (the cell with a corridor and a sleeping lump, Alcatraz island at night
+and dawn, the desk; `dom_ext.js` cards: dummy head, vent, spoon, drill, recipe, torch beam, raft, FBI file, a hand-written
+letter, both flags, versus, the rules sheet, a double arrow), `references/taca-do-tri/` and `references/guerra-dos-mundos/` (story.js with the per-place dissolves and stamps sized to
 the frame, audio.py with whooshes on place changes, `sab_ext.js` cards; their world.js is the Mona Lisa world plus a display
 pedestal `S.ped` in the salon and the gallery, and the Paris street without the z-fighting gravel), `references/mona-lisa/`
 (the Louvre: gallery x 0, service stairs x 40, a room with a trunk x -40; `mona_ext.js` cards), `references/eiffel/` (Paris,
 salon, desk, cell) and `references/149-a-0/` (stadium, football cast). Copy a reference's world.js and its `*_ext.js` files into
-`web/` and `web/src/`, then `cd web/src && cat toon.js cast_ext.js eiffel_ext.js mona_ext.js sab_ext.js > toonx.js`.
+`web/` and `web/src/`, then `cd web/src && cat toon.js cast_ext.js eiffel_ext.js mona_ext.js sab_ext.js dom_ext.js > toonx.js`.
 
 ## 0. Setup (once per session)
 `bash setup.sh` (Whisper model for timing). Playwright/Chromium lives in `/opt/node-tools`.
@@ -61,6 +64,10 @@ Copy the tagged script to the repo as `narration/<slug>.txt`, commit, push to `m
   The frame there is `2·d·tan(fov/2)` tall and 0.5625 × that wide (only 0.77 m at d 1.7, fov 44): keep w ≤ 0.85 × the width
   or the stamp runs off the frame. A card meant to be read over a character needs a d SMALLER than that character's distance
   from the camera, or it hides behind the body ("PRA SEMPRE!" at 2 m sat behind a captain standing 2.2 m away).
+- The frame is narrow (9:16): at distance d it is only `1.125·d·tan(fov/2)` wide, so a kicker and the goal he shoots at,
+  a whole scoreboard or two people side by side need the camera further back (or behind the action) than it feels.
+  Soft overlay cards (a torch beam, a glow) wash the whole frame out when they cover it: keep them small, opacity ≤ 0.6.
+- A set keeps its state between shots (a door left open, a prop shown): every shot that uses the set sets all of it.
 - Ground layers must never be coplanar: end a lawn/gravel/plaza plane where the street begins or give it its own height
   (0.01 m steps). Coplanar planes flicker in stripes (z-fighting) and `tools/flicker.py` reports them as single-frame glitches.
 - **The first second must grab attention**: a close, expressive face or a big bold visual already moving at frame 0, and a
@@ -73,7 +80,7 @@ Copy the tagged script to the repo as `narration/<slug>.txt`, commit, push to `m
 - Framing QA before any render: `node tools/framecheck.mjs` (about a minute, nothing is drawn) poses every shot every 0.25 s
   and lists faces cut by the frame edge, cards in front of faces and caption lines crossing faces; it writes
   `work/caption_pos_suggest.json`. Fix what it reports, then:
-- Stills: `node tools/stillsheet.mjs out/stills "extra,frames"` then `python3 tools/contact_sheet.py out/stills /tmp/sheet.jpg`
+- Stills (empty `out/stills` first: the sheet shows every file in it): `node tools/stillsheet.mjs out/stills "extra,frames"` then `python3 tools/contact_sheet.py out/stills /tmp/sheet.jpg`
   and LOOK at it: faces in frame, nothing important hidden behind tables, cards not cut off, text readable and not mirrored.
   `node tools/frames.mjs out/check "f1,f2,..."` renders only the frames you list.
   Cards and props: framecheck only knows faces. Look at every stamp, title and question mark on the sheet: inside the frame,

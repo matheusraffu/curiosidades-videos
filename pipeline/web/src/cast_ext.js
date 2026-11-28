@@ -579,8 +579,11 @@ export const fxScore = (p, o) => {
   const g = p.g;
   if (o.flash) { g.save(); g.globalAlpha = 0.35 * o.flash; p.poly(rr(34, 34, 966, 606, 26), "#f4cf3a", 0); g.restore(); }
   txt(p, o.head ?? "", 500, 104, o.head && o.head.length > 10 ? 62 : 80, "#ffd15a", 900);
-  // team chips
-  for (const [x, c] of [[250, "#2fa35a"], [750, "#d93b3b"]]) { p.ell(x, 214, 40, 40, c, 6); p.ell(x, 214, 22, 22, null, 3); }
+  // team chips (o.cl / o.cr: colours; o.nl / o.nr: short names next to them)
+  for (const [x, c, n] of [[250, o.cl ?? "#2fa35a", o.nl], [750, o.cr ?? "#d93b3b", o.nr]]) {
+    p.ell(n ? x - 70 : x, 214, 40, 40, c, 6); p.ell(n ? x - 70 : x, 214, 22, 22, null, 3);
+    if (n) txt(p, n, x + 40, 216, 64, "#ffffff", 900);
+  }
   if (o.l == null) { // clock mode: a big game clock instead of the score
     p.poly(rr(170, 290, 830, 520, 24), "#0b1128", 0);
     txt(p, o.clock ?? "", 500, 410, 190, "#ffd15a", 900);
