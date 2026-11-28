@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # finish.sh "Title": join the shot files (concat demuxer, -c copy), master the mix with ONE linear gain to about
-# -14 LUFS plus a -1 dBFS look-ahead peak limiter (no other processing), encode H.264 CRF 17 + AAC, then QA
+# -14 LUFS plus a -1.5 dBFS look-ahead peak limiter (no other processing), encode H.264 CRF 17 + AAC, then QA
 # (freeze / black / loudness / duration) and out/qa_sheet.jpg.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -18,13 +18,13 @@ for i in $(seq -f "%02g" 1 "$N"); do
 done
 ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i $OUT/concat.txt -c copy $OUT/video_raw.mp4
 
-# 2. master: integrated loudness of the mix -> one linear gain to TARGET LUFS -> -1 dBFS limiter (delay-compensated),
+# 2. master: integrated loudness of the mix -> one linear gain to TARGET LUFS -> -1.5 dBFS limiter (delay-compensated),
 #    run at 4x the sample rate so it also holds the peaks between samples (the AAC encode otherwise overshoots)
 I=$(ffmpeg -hide_banner -nostats -i $W/mix.wav -af ebur128 -f null - 2>&1 | awk '/Summary:/{s=1} s && $1=="I:" {print $2; exit}')
 GAIN=$(python3 -c "print(round($TARGET - ($I), 2))")
 echo "mix integrated $I LUFS -> gain ${GAIN} dB"
 ffmpeg -hide_banner -loglevel error -y -i $W/mix.wav \
-  -af "aresample=192000,volume=${GAIN}dB,alimiter=limit=0.891251:attack=5:release=60:level=false:latency=true,aresample=48000" \
+  -af "aresample=192000,volume=${GAIN}dB,alimiter=limit=0.841395:attack=5:release=60:level=false:latency=true,aresample=48000" \
   -ar 48000 -c:a pcm_s24le $W/master.wav
 
 # 3. encode

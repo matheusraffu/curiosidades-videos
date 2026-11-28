@@ -32,7 +32,7 @@ tail = e[e.rfind("Summary:"):]
 I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", tail).group(1))
 LRA = float(re.search(r"LRA:\s+(-?[\d.]+) LU", tail).group(1))
 TP = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", tail).group(1))
-R.append(f"loudness I {I:.1f} LUFS | LRA {LRA:.1f} LU | true peak {TP:.1f} dBTP | master gain {gain} dB + -1 dBFS limiter")
+R.append(f"loudness I {I:.1f} LUFS | LRA {LRA:.1f} LU | true peak {TP:.1f} dBTP | master gain {gain} dB + -1.5 dBFS limiter")
 if abs(I + 14) > 1.0: bad.append(f"loudness {I}")
 if TP > -0.5: bad.append(f"true peak {TP}")
 

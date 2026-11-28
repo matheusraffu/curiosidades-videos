@@ -796,12 +796,16 @@ export const fxScot = (p, w = 0, k = 0, kn = 1) => {
   if (k > 0) { const kk = Math.min(1, k); txtOut(p, "ESCÓCIA", 380, 940, 86 * (0.6 + 0.4 * kk), "#ffffff", INK, 14); }
 };
 
-/** rubber stamp (card 760 x 380): two lines */
-export const fxStamp2 = (p, l1 = "SUSPENSO", l2 = "", col = "#d42a2a") => {
+/** rubber stamp (card 760 x 380): two lines. The words are shrunk to fit the inner frame (long ones like "PRA SEMPRE!" ran
+ *  over it). bg: an optional backing colour (e.g. "#fbf6ea") for a stamp over busy print, which otherwise shows through the
+ *  letters ("FAKE NEWS" on a front page read "FAK PANIC! EWS"). */
+export const fxStamp2 = (p, l1 = "SUSPENSO", l2 = "", col = "#d42a2a", bg = "") => {
   const g = p.g; g.save(); g.globalAlpha = 0.92;
+  if (bg) { g.fillStyle = bg; g.fillRect(24, 24, 712, 332); }
+  const fit = (s, size, maxW) => { g.font = `900 ${size}px 'Nunito Sans', sans-serif`; const w = g.measureText(s).width; return w > maxW ? Math.floor((size * maxW) / w) : size; };
   g.strokeStyle = col; g.lineWidth = 18; g.lineJoin = "round"; g.strokeRect(24, 24, 712, 332); g.lineWidth = 6; g.strokeRect(46, 46, 668, 288);
-  txt(p, l1, 380, l2 ? 150 : 192, l1.length >= 7 ? 116 : 150, col, 900);
-  if (l2) txt(p, l2, 380, 270, l2.length > 14 ? 46 : 76, col, 900);
+  txt(p, l1, 380, l2 ? 150 : 192, fit(l1, l1.length >= 7 ? 116 : 150, 610), col, 900);
+  if (l2) txt(p, l2, 380, 270, fit(l2, l2.length > 14 ? 46 : 76, 610), col, 900);
   g.restore();
 };
 

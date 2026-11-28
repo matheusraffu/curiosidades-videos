@@ -1,8 +1,13 @@
 # Making one Curiosidades Assistidas short (1080×1920, 30 fps, ~60–70 s)
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
-(`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Read `references/eiffel/` (latest, cleanest) before writing a new story;
-`references/149-a-0/` holds the stadium set and a football cast.
+(`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
+`references/taca-do-tri/` and `references/guerra-dos-mundos/` (story.js with the per-place dissolves and stamps sized to
+the frame, audio.py with whooshes on place changes, `sab_ext.js` cards; their world.js is the Mona Lisa world plus a display
+pedestal `S.ped` in the salon and the gallery, and the Paris street without the z-fighting gravel), `references/mona-lisa/`
+(the Louvre: gallery x 0, service stairs x 40, a room with a trunk x -40; `mona_ext.js` cards), `references/eiffel/` (Paris,
+salon, desk, cell) and `references/149-a-0/` (stadium, football cast). Copy a reference's world.js and its `*_ext.js` files into
+`web/` and `web/src/`, then `cd web/src && cat toon.js cast_ext.js eiffel_ext.js mona_ext.js sab_ext.js > toonx.js`.
 
 ## 0. Setup (once per session)
 `bash setup.sh` (Whisper model for timing). Playwright/Chromium lives in `/opt/node-tools`.
@@ -10,9 +15,13 @@ Everything runs in the cloud workspace. Paths below are relative to a working co
 ## 1. Topic and script
 - A true, surprising, visual story with a twist; check every fact against 2+ reliable sources (Wikipedia + a museum/official/
   major-press page). No real *living* people as characters, no brand logos. Avoid topics in `topics.md`.
-- 160–185 words of Brazilian Portuguese (≈ 60–68 s). **The first sentence is the hook**: a whispered "Espera." then the shocking
-  claim in ≤ 8 words ("Esse homem vendeu a Torre Eiffel. E ela NEM era dele."). Short punchy sentences, a twist in the middle,
-  a punchline at the end. CAPS for stressed words.
+- 160–185 words of Brazilian Portuguese (≈ 60–68 s), written to hold the viewer (retention is what the feed rewards):
+  **the first sentence is the hook**: a whispered "Espera." then the shocking claim in ≤ 8 words, ideally speaking to the viewer
+  ("Você caiu numa fake news de 1938.") or about something they own ("A taça do tri do Brasil foi ROUBADA."); open a loop by
+  5 s ("E não foi a primeira vez que ela sumiu."); put the viewer in the story once or twice ("Imagina você...", "adivinha
+  quem..."); re-hook every 10–15 s ("Só que tem um detalhe."); one twist; a punchline that answers the hook; end on a direct
+  question to comment on ("E você: acha que a taça ainda existe? Comenta aí."), ideally looping back to the start.
+  Short punchy sentences, CAPS for stressed words.
 - `work/script_tagged.txt`: one paragraph with ElevenLabs v4 tags (`[urgent, whispering]`, `[pause]`, `[intense]`,
   `[intriguing, low voice]`, `[smirking]`, `[conspiratorial]`, `[serious, low voice]`, `[curious]`, `[amused]`, `[fast]`,
   `[incredulous]`, `[laughs softly]`).
@@ -48,33 +57,61 @@ Copy the tagged script to the repo as `narration/<slug>.txt`, commit, push to `m
   confused, shout, stern... Arms: hips, cross, shrug, pointL, raiseL, whisperL, wave2, cheer... Modes: stand, sit, stroll
   (front), march (side view, `dir`). Seated people behind a table need a seat lift (`y ≈ 0.22`) so their faces clear it.
   Overlay cards: `pop()` (camera-facing, pops/slams), `popAt()` (world-anchored), `flat()` (lying on a table).
+  `pop(..., t0, d, w, h, dx, dy)` puts the card d metres in front of the camera with w, h, dx, dy in metres at that distance.
+  The frame there is `2·d·tan(fov/2)` tall and 0.5625 × that wide (only 0.77 m at d 1.7, fov 44): keep w ≤ 0.85 × the width
+  or the stamp runs off the frame. A card meant to be read over a character needs a d SMALLER than that character's distance
+  from the camera, or it hides behind the body ("PRA SEMPRE!" at 2 m sat behind a captain standing 2.2 m away).
+- Ground layers must never be coplanar: end a lawn/gravel/plaza plane where the street begins or give it its own height
+  (0.01 m steps). Coplanar planes flicker in stripes (z-fighting) and `tools/flicker.py` reports them as single-frame glitches.
 - **The first second must grab attention**: a close, expressive face or a big bold visual already moving at frame 0, and a
   strong beat (stamp, whip pan, slam) by ~1.7 s.
+- Life is automatic (no per-shot code): cast.js sways every standing character around the feet, breathes, and squashes and
+  stretches on every reaction (the `swaps` times); main.js adds a tiny handheld drift and a 4 % push-in over the first
+  0.35 s of every shot (`still: true` on a shot turns both off). The timeline helpers in story.js put a 3-frame dissolve
+  where the place changes. There is no depth of field: the lens blur never worked (WebGL feedback loop) and was removed;
+  `dof()` is still read but ignored.
+- Framing QA before any render: `node tools/framecheck.mjs` (about a minute, nothing is drawn) poses every shot every 0.25 s
+  and lists faces cut by the frame edge, cards in front of faces and caption lines crossing faces; it writes
+  `work/caption_pos_suggest.json`. Fix what it reports, then:
 - Stills: `node tools/stillsheet.mjs out/stills "extra,frames"` then `python3 tools/contact_sheet.py out/stills /tmp/sheet.jpg`
   and LOOK at it: faces in frame, nothing important hidden behind tables, cards not cut off, text readable and not mirrored.
+  `node tools/frames.mjs out/check "f1,f2,..."` renders only the frames you list.
+  Cards and props: framecheck only knows faces. Look at every stamp, title and question mark on the sheet: inside the frame,
+  in front of what it labels, readable.
 
 ## 5. Render (≈ 30 min for 2 000 frames)
 Two workers in the background: `node render.mjs shots out/shots` twice (20 s apart). Check with the frame-count script
 (sum of `fb − fa` of finished shots vs `TIMELINE.total`); remove `*.lock` at the end.
+Then `node tools/timeline.mjs` and `python3 tools/flicker.py work/timeline.json out/shots`: it must print `single-frame glitches: 0`. For a reported frame,
+look at it, fix the scene, delete that shot's mp4 (and lock) and run `node render.mjs shots out/shots` again: it renders only
+the missing shots. To fix one shot after the whole film is done, re-render just that shot the same way and re-join
+(`finish.sh` joins the shot files itself).
 
 ## 6. Sound
 `node tools/timeline.mjs` (writes `work/timeline.json` with the cues from story.js), then write `audio/audio.py` from
 `references/eiffel/audio.py` (caper groove + SFX on the cues) and run `python3 audio/audio.py`, then
-`python3 audio/mix.py work/voice.wav work/music.wav work/sfx.wav --out work/mix.wav` (music and SFX at −6 dB vs the voice).
-Never edit or re-time the voice.
+`python3 audio/mix.py work/voice.wav work/music.wav work/sfx.wav --out work/mix.wav`. The voice is always on top: the music
+sits 14 LU under it (K-weighted, gated) with its 1–4 kHz band dipped and a −6 dB duck while the voice speaks (≈ −20 LU under
+the words), the SFX 10 LU under it with peaks capped at 0.6 × the voice peak. The report must show "music under the words"
+at −18 LU or lower. Never edit or re-time the voice.
 
 ## 7. Captions, finish, QA
+- Start from the framecheck suggestions: `cp work/caption_pos_suggest.json work/caption_pos.json`.
 - `python3 captions.py work/phrases.json work/captions.ass [work/caption_pos.json]`; words to highlight in yellow go in
   `work/keywords.txt` (one per line, 4–6 of them).
-- Check every caption against the picture (burn on `out/video_raw.mp4` and crop each caption moment); move captions that sit
+- Check every caption against the picture: `python3 tools/capsheet.py work/captions.ass out/video_raw.mp4 work/timeline.json
+  /tmp/caps.jpg` (join the shots first: `for f in out/shots/shot*.mp4; do echo "file '$PWD/$f'"; done > out/concat.txt` then
+  `ffmpeg -f concat -safe 0 -i out/concat.txt -c copy out/video_raw.mp4`) and LOOK at it. End cards ("comenta aí" bubbles) usually need the line moved up. Move captions that sit
   on a face, a name tag or document text with per-shot y in `caption_pos.json` (keep 300–1450 for the Reels safe zone).
 - `CAPTIONS=work/captions.ass bash finish.sh "<title>"` → must print `RESULT: OK`.
 - Social copy under 100 MB for GitHub: `ffmpeg -i out/<slug>-legendado.mp4 -c:v libx264 -preset slow -crf 18 -maxrate 7.5M
   -bufsize 15M -pix_fmt yuv420p -c:a copy -movflags +faststart out/<slug>-social.mp4`.
 
 ## 8. Cover
-A plate from `web/covers.js` (`node tools/cover.mjs out/cover 0`) with a headline box in Anton laid over it in HTML and
-screenshotted to a 1080×1920 JPG. Keep the headline inside y 240–1680 (Instagram grid crop).
+A plate from `web/covers.js` (`node tools/cover.mjs out/cover 0`), then the headline:
+`python3 tools/cover_title.py . "<LINE 1>" "<LINE 2 yellow>" "<SUB>" out/<slug>.jpg` (box at y 250, tag at y 1500, inside
+the 240–1680 Instagram grid crop). Plate: one big expressive face plus the key object, nothing cut by the frame edge and
+nothing important under the box or the tag (look at the JPG).
 
 ## 9. Publish
 - Media branch: `git checkout --orphan media-tmp`, keep only the day's `<slug>.mp4` + `<slug>.jpg`, commit, force-push to

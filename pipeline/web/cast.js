@@ -147,9 +147,19 @@ export class Cast {
       if (!P) return;
       ac.r = P.r; ac.bind();
       const m = ac.mesh, a = P.a;
+      // life (no canvas redraw): weight-shift sway around the feet, breathing, and a squash-and-stretch on every
+      // reaction (a.swaps = the times the expression/pose changes). a.still: true turns it off.
+      const t = this.time ?? 0, ph = (a.seed ?? 1) * 1.731;
+      let roll = a.roll ?? 0, sx = 1, sy = 1;
+      if (!a.still) {
+        if (a.view !== "side") roll += ((a.mode ?? "stand") === "sit" ? 0.008 : 0.018) * Math.sin(t * 1.55 + ph);
+        sy *= 1 + 0.01 * Math.sin(t * 2.3 + ph * 1.3); sx /= Math.sqrt(sy);
+        const sw = (a.swaps ?? []).filter((x) => x <= t).pop();
+        if (sw !== undefined && t - sw < 0.34) { const k = (t - sw) / 0.34, amp = 0.075 * (1 - k) * Math.sin(k * Math.PI * 2.2); sy *= 1 + amp; sx *= 1 - 0.6 * amp; }
+      }
       m.position.set(a.x, a.y, a.z);
-      m.rotation.set(0, Math.atan2(cam.position.x - a.x, cam.position.z - a.z), a.roll ?? 0);
-      m.scale.set(a.mirror ? -P.scale : P.scale, P.scale, P.scale);
+      m.rotation.set(0, Math.atan2(cam.position.x - a.x, cam.position.z - a.z), roll);
+      m.scale.set((a.mirror ? -P.scale : P.scale) * sx, P.scale * sy, P.scale);
     });
     this.fxs.forEach((fx, i) => {
       const P = fxr[i];

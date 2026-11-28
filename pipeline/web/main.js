@@ -1,5 +1,10 @@
 // Renderer + post chain from the skill (Bridge.tsx, ported to plain three.js + postprocessing):
-//   RenderPass -> InkPass (world ink, own pass) -> lens blur pre -> lens blur main -> [bloom + Neutral tone map + grade], MSAA 4.
+//   RenderPass -> InkPass (world ink, own pass) -> [bloom + Neutral tone map + grade] -> SMAA.
+// The lens blur (depth of field) is NOT in the chain: its second pass wrote into the buffer that holds the depth texture
+// it samples (a WebGL feedback loop), so Chromium dropped that draw on every frame and the films never had any blur.
+// shot.dof() is still evaluated (focus/cInf) but has no effect; removing the dead passes also saves render time.
+// Life on every shot (opt out per shot with still: true): a tiny handheld drift and a 4 % push-in over the first 0.35 s
+// after each cut. Characters get idle sway/breathing and a squash on every reaction in cast.js.
 // renderFrame(f) poses the set of each visible shot (crossfades stack two renders) and returns a JPEG data URL.
 import * as THREE from "three";
 import { EffectComposer, RenderPass, EffectPass, BloomEffect, ToneMappingEffect, ToneMappingMode, BlendFunction, SMAAEffect, SMAAPreset, EdgeDetectionMode } from "postprocessing";
@@ -35,8 +40,6 @@ const lens = new LensBlur({ maxCoC: 24, nearScale: 1.2 });
 const grade = new GradeEffect(GRADES.day, 1);
 composer.addPass(rp);
 composer.addPass(ink);
-composer.addPass(new EffectPass(camera, lens.pre));
-composer.addPass(new EffectPass(camera, lens.main));
 composer.addPass(new EffectPass(camera, makeBloom(), new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }), grade));
 if (AA === "smaa") composer.addPass(new EffectPass(camera, new SMAAEffect({ preset: SMAAPreset.ULTRA, edgeDetectionMode: EdgeDetectionMode.COLOR })));
 composer.setSize(W, H);
@@ -51,6 +54,12 @@ const sunCache = new Map();
 function renderShot(s, f) {
   const S = getSet(s.set), t = f / FPS, u = t - s.a;
   const c = s.cam(u, S, s.dur);
+  if (!s.still) { // handheld drift + push-in after the cut
+    const hs = 0.006 * (s.hand ?? 1), ph = s.id * 2.3, kin = Math.min(1, Math.max(0, u / 0.35));
+    c.pos = [c.pos[0] + hs * Math.sin(t * 1.1 + ph), c.pos[1] + 0.8 * hs * Math.sin(t * 1.7 + ph * 1.4), c.pos[2] + 0.6 * hs * Math.sin(t * 0.9 + ph * 0.7)];
+    c.fov = c.fov * (1 + 0.04 * (1 - kin * kin * (3 - 2 * kin)));
+    c.roll = (c.roll ?? 0) + 0.0025 * Math.sin(t * 0.8 + ph);
+  }
   camera.position.set(...c.pos); camera.up.set(0, 1, 0); camera.lookAt(...c.look); camera.rotateZ(c.roll ?? 0);
   camera.fov = c.fov; camera.near = 0.2; camera.far = 1600; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   right.setFromMatrixColumn(camera.matrixWorld, 0);
@@ -63,7 +72,7 @@ function renderShot(s, f) {
     sunCache.set(s.id, sunDir);
   }
   const ctx = { t, u, f, dur: s.dur, a: s.a, right, sunDir };
-  S.cast.begin();
+  S.cast.begin(); S.cast.time = t;
   s.act(S, ctx);
   const L = ctx.preset ?? LIGHTS[s.light], K = ctx.look ?? LOOK[s.light];
   const sunD = ctx.sunDir ?? sunDir;
@@ -80,11 +89,12 @@ function renderShot(s, f) {
   lens.focus = Math.max(0.3, focusPt.clone().sub(camera.position).dot(fwd));
   lens.cInf = d.cInf;
   gradeFor(grade, GRADE_OF[s.light]);
-  composer.render();
+  if (!window.__dry) composer.render(); // tools/framecheck.mjs poses frames without drawing them
 }
 
 window.renderFrame = (f) => {
   g2.globalAlpha = 1; g2.fillStyle = "#000"; g2.fillRect(0, 0, W, H);
+  if (window.__dry) { const ls = layersAt(f); renderShot(ls[ls.length - 1].shot, f); return ""; }
   for (const l of layersAt(f)) {
     renderShot(l.shot, f);
     g2.globalAlpha = l.alpha; g2.drawImage(renderer.domElement, 0, 0);

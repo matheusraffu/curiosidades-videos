@@ -13,8 +13,10 @@ workspace na nuvem, no repositório do GitHub e no conector do Metricool. Fale c
   `curiosidades-videos`, access `push`), rode o comando de clone que ele devolver e trabalhe no clone.
   - `pipeline/`: o estúdio (renderizador 3D toon, elenco e cartões, timing, legendas, música/efeitos, mixagem, QA).
     `pipeline/PIPELINE.md` é o passo a passo técnico. Siga-o.
-  - `references/eiffel/` (o mais recente e limpo) e `references/149-a-0/`: filmes prontos (roteiro, spans, world.js,
-    story.js, audio.py, posições de legenda). Copie os padrões.
+  - `references/`: filmes prontos (roteiro, spans, world.js, story.js, audio.py, posições de legenda). Os mais novos
+    (`taca-do-tri/`, `guerra-dos-mundos/`) já usam as regras de roteiro e o pipeline novos: comece por eles. `mona-lisa/`
+    tem o cenário do Louvre (galeria, escada de serviço, quarto com baú) e o pedestal com vitrine; `eiffel/` tem Paris,
+    o salão, a mesa e a cela; `149-a-0/` tem o estádio.
   - `narration/<slug>.txt` → a action `narration` grava `narration/<slug>.mp3` com a voz do canal ("Matheus",
     ElevenLabs, estabilidade 0.5, similaridade 0.75). Precisa do segredo `ELEVENLABS_API_KEY` no repositório; quando
     falha, ela grava o motivo em `narration/ERRORS.txt`.
@@ -33,19 +35,36 @@ workspace na nuvem, no repositório do GitHub e no conector do Metricool. Fale c
    planos por filme; só renderize de novo os planos que mudaram; se estiver ficando longo, termine e publique 1 vídeo
    bem feito e explique.
 3. **Tema.** Histórias reais, surpreendentes e visuais, com uma virada (golpes, história, recordes, leis estranhas,
-   animais, esquisitices do esporte), no estilo das referências do canal: personagens cartoon cabeça-de-feijão num
-   mundo 3D colorido, narração animada, legenda palavra por palavra. Fora do `topics.md`. Nada de pessoas reais vivas
-   como personagens nem logos de marcas. Confira cada fato em 2+ fontes confiáveis; na dúvida, corte.
-4. **Roteiro** (PT-BR, 160 a 185 palavras ≈ 60 a 68 s). A primeira frase é o gancho: "Espera." sussurrado + a
-   afirmação chocante em até 8 palavras. Frases curtas, uma virada, um final de efeito. Versão com tags para o
-   ElevenLabs + versão simples com uma batida por linha.
+   animais, esquisitices do esporte), de preferência ligadas a quem assiste (o Brasil, algo que a pessoa acha que sabe,
+   algo que podia acontecer com ela). Estilo das referências: personagens cartoon cabeça-de-feijão num mundo 3D colorido,
+   narração animada, legenda palavra por palavra. Fora do `topics.md`. Nada de pessoas reais vivas como personagens nem
+   logos de marcas. Confira cada fato em 2+ fontes confiáveis; na dúvida, corte.
+4. **Roteiro** (PT-BR, 160 a 185 palavras ≈ 60 a 68 s), feito para prender quem assiste até o fim:
+   - Gancho (0 a 2 s): "Espera." sussurrado + a afirmação chocante em até 8 palavras, de preferência falando com a pessoa
+     ("Você caiu numa fake news de 1938.") ou com algo que ela conhece ("A taça do tri do Brasil foi ROUBADA.").
+   - Até os 5 s, abra um loop: avise que vem coisa mais absurda ("E não foi a primeira vez que ela sumiu.").
+   - Coloque a pessoa dentro da história 1 ou 2 vezes: "Imagina você...", "adivinha quem...", "você teria...".
+   - Re-gancho a cada 10 a 15 s ("Só que tem um detalhe.", "Mas espera, piora."), uma virada clara, um final de efeito
+     que responde o gancho.
+   - Última linha: uma pergunta direta para comentar ("E você: acha que a taça ainda existe? Comenta aí."), que de
+     preferência volte ao começo (o vídeo vira loop).
+   - Frases curtas, uma batida por linha, CAPS nas palavras fortes. Versão com tags para o ElevenLabs + versão simples.
 5. **Narração** pela action do GitHub (PIPELINE.md §2). Faltou o segredo ou acabou a cota → pare esse vídeo e avise.
 6. **Imagem** (§3–5): timing com spans, cenários/elenco/cartões, story.js. O primeiro segundo tem que prender (close
-   expressivo ou um visual forte já em movimento no quadro 0, uma batida grande até ~1,7 s). Olhe a prancha de stills e
-   corrija o enquadramento antes do render completo.
-7. **Som** (§6): trilha estilo caper e efeitos nos cues, níveis do `mix.py`. Nunca mexa na voz.
-8. **Legendas, finalização, QA** (§7): confira cada legenda contra a imagem (nunca em cima de rosto, crachá ou texto de
-   documento); `finish.sh` tem que imprimir `RESULT: OK`. Cópia para redes com menos de 100 MB e a capa (§8).
+   expressivo ou um visual forte já em movimento no quadro 0, uma batida grande até ~1,7 s). Personagens e câmera já se
+   mexem sozinhos (balanço, respiração, "boing" em cada reação, câmera na mão, push-in depois de cada corte, dissolve de
+   3 quadros entre lugares). Antes do render: `node tools/framecheck.mjs` (1 min, sem render) acusa rosto cortado na
+   borda, cartão em cima de rosto e legenda em cima de rosto; depois olhe a prancha de stills e corrija. Ele não vê
+   carimbos e títulos: confira na prancha que estão inteiros no quadro e NA FRENTE do que rotulam (tamanho e distância:
+   PIPELINE.md §4). Depois do render, `python3 tools/flicker.py` tem que dar 0 falhas de um quadro só; se acusar,
+   corrija e renderize de novo só aquele plano.
+7. **Som** (§6): trilha estilo caper e efeitos nos cues. O `mix.py` deixa a voz sempre por cima (música ~20 LU abaixo
+   sob as palavras, com ducking; efeitos ~10 LU abaixo). No relatório dele, "music under the words" tem que ficar em
+   -18 LU ou menos. Nunca mexa na voz.
+8. **Legendas, finalização, QA** (§7): parta das alturas que o framecheck sugere (`work/caption_pos_suggest.json`) e
+   confira cada legenda contra a imagem com `tools/capsheet.py` (nunca em cima de rosto, crachá, texto de documento
+   ou do balão final "comenta aí"); `finish.sh` tem que
+   imprimir `RESULT: OK`. Cópia para redes com menos de 100 MB e a capa (§8: `tools/cover.mjs` + `tools/cover_title.py`).
 9. **Publicar** (§9): suba vídeos e capas no `media`; depois, por vídeo, dois `createScheduledPost` (um por rede, cada um
    no horário daquela rede):
    - Instagram: `instagramData {type: "REEL", showReelOnFeed: true, isAiGenerated: true}`, `videoThumbnailUrl` = capa,

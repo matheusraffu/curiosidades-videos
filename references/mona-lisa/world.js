@@ -270,7 +270,7 @@ export class Paris extends SetBase {
     this.add(K.mesh(new THREE.PlaneGeometry(1600, 1600), K.col("#9aa86a"), { rx: -Math.PI / 2, y: -0.05, cast: false }));
     this.add(K.mesh(new THREE.PlaneGeometry(120, 330), lawn, { rx: -Math.PI / 2, z: -40, cast: false }));
     const gravel = K.col("#e2cfa8");
-    this.add(K.mesh(new THREE.PlaneGeometry(16, 330), gravel, { rx: -Math.PI / 2, y: 0.01, z: -40, cast: false }));
+    this.add(K.mesh(new THREE.PlaneGeometry(16, 274), gravel, { rx: -Math.PI / 2, y: 0.01, z: -68, cast: false })); // ends at z 69: under the street it was coplanar with the cobbles (z-fighting stripes)
     for (const x of [-38, 38]) this.add(K.mesh(new THREE.PlaneGeometry(8, 330), gravel, { rx: -Math.PI / 2, y: 0.01, x, z: -40, cast: false }));
     this.add(K.mesh(new THREE.PlaneGeometry(160, 120), gravel, { rx: -Math.PI / 2, y: 0.008, z: -170, cast: false })); // under the tower
     // the tower

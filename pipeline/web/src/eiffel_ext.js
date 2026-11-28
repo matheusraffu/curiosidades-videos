@@ -201,7 +201,7 @@ export const fxCert = (p, k = 0, kRing = 0) => {
 /** speech-bubble whisper "psiu..." (500 x 300) */
 export const fxShh = (p) => { p.poly(crPts([[60, 60], [440, 50], [460, 200], [200, 214], [120, 280], [130, 210], [50, 190]], true, 5), "#ffffff", 7); txt(p, "psiu…", 255, 132, 86, INK, 900); };
 /** stamp "DE NOVO!" / "VENDIDA!" etc (760 x 380): reuse fxStamp2 */
-export const fxBigStamp = (p, s, col = "#d42a2a") => fxStamp2(p, s, "", col);
+export const fxBigStamp = (p, s, col = "#d42a2a", bg = "") => fxStamp2(p, s, "", col, bg);
 /** banknote (300 x 150) */
 export const fxBill = (p) => { p.poly(rr(10, 10, 290, 140, 10), "#a8d48e", 5); p.ell(150, 75, 34, 34, "#8fbf78", 3); txt(p, "1000", 70, 75, 30, "#2f5a2a", 900); txt(p, "F", 236, 75, 34, "#2f5a2a", 900); };
 /** the bowler hat alone (grabbed by the gendarme) (300 x 220) */
