@@ -36,7 +36,9 @@ Em cada passo abaixo, registre a etapa no Estúdio (seção "Estúdio ao vivo", 
 2. **Orçamento.** Nunca estoure o limite de uso: reaproveite cenários, personagens e cartões das referências; 25 a 35
    planos por filme; só renderize de novo os planos que mudaram; se estiver ficando longo, termine e publique 1 vídeo
    bem feito e explique.
-3. **Tema.** Histórias reais, surpreendentes e visuais, com uma virada (golpes, história, recordes, leis estranhas,
+3. **Tema.** Primeiro, a `pauta.md` (raiz do repositório): use o primeiro item livre cuja janela de data inclua o dia
+   preenchido, confira os fatos e, depois de agendar, marque `feito: AAAA-MM-DD` nele. Pauta vazia → escolha você.
+   Histórias reais, surpreendentes e visuais, com uma virada (golpes, história, recordes, leis estranhas,
    animais, esquisitices do esporte), de preferência ligadas a quem assiste (o Brasil, algo que a pessoa acha que sabe,
    algo que podia acontecer com ela). Estilo das referências: personagens cartoon cabeça-de-feijão num mundo 3D colorido,
    narração animada, legenda palavra por palavra. Fora do `topics.md`. Nada de pessoas reais vivas como personagens nem

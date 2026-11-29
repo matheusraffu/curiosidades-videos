@@ -1,0 +1,89 @@
+# Pauta: próximos temas (pesquisa de 29/11/2026)
+
+A rotina usa esta lista no passo 3 do `automation/SKILL.md`: pega o **primeiro item livre** (sem `feito`) cuja janela de data
+inclua o dia que está sendo preenchido; itens sem janela valem qualquer dia. Os fatos ainda precisam de 2+ fontes
+confiáveis antes do roteiro (os marcados `checado` já tiveram os pontos principais conferidos nas fontes listadas). Depois
+de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.md`. Lista vazia → escolha como antes.
+
+## Por que esta ordem
+- **No próprio canal**, os vídeos ligados ao Brasil/futebol com um número absurdo renderam ~10x mais: Tião (1.422 views
+  no Instagram, 1.888 no TikTok) e 149 a 0 (1.624 no Instagram) contra ~150 de Torre Eiffel e Mona Lisa (Metricool,
+  dados de 29/11; amostra pequena, conta nova). Então: Brasil e futebol primeiro.
+- **Em alta em 2026**: storytelling já é metade dos vídeos rotulados no TikTok e histórias animadas com IA somaram
+  1,03 bi de views (Revid, 2026); esportes +155% no TikTok (Discovery on TikTok, via Olhar Digital); o TikTok Next 2026
+  fala em "Curiosity Detours" (gente seguindo a curiosidade por nichos); formatos "mito vs fato" e "o que a escola não
+  te contou" seguem fortes em história; Natal 2026 cresce em #christmasmovies e afins (TikTok via Social Media Today).
+- Duração: a mediana dos vídeos no TikTok subiu para 57 s e 45,6% passam de 1 min (Revid) → 60 a 70 s está ok.
+
+## Ganchos que combinam com as tendências
+- Mito vs fato: "Espera. Isso que te contaram sobre X é MENTIRA."
+- Ligado a quem assiste: "Espera. A camisa da seleção que você usa..."
+- Pergunta final dividindo opinião ("genial ou trapaça?", "você acreditava nisso?") para puxar comentário.
+- Em histórias grandes, pode virar série em 2 partes com gancho no fim da parte 1 (formato em alta em novembro).
+
+## Lista (na ordem)
+
+1. **camisa-amarela**: a camisa amarela da seleção foi desenhada por um torcedor do Uruguai. `checado`
+   - Gancho: "Espera. Quem desenhou a camisa do Brasil torcia pro URUGUAI."
+   - Virada: a seleção jogava de branco; depois do Maracanazo (1950) largou a camisa "azarada" e fez um concurso
+     (Correio da Manhã, 1953). Ganhou Aldyr Garcia Schlee, 19 anos, de Jaguarão, na fronteira, que torcia pro Uruguai.
+   - Final: "A amarelinha nasceu de uma derrota. Você sabia?"
+   - Fontes: https://museudofutebol.org.br/en/exposicoes/the-history-of-the-canarinho-shirt-how-the-yellow-gold-came-to-dress-brazil/
+     · https://en.mercopress.com/2018/11/21/uruguay-maracana-and-the-brazilian-national-team-jersey-verde-e-amarela
+2. **proibido-morrer**: a cidade de SP que tentou proibir os moradores de morrer (Biritiba-Mirim, 2005). `checado`
+   - Gancho: "Espera. Uma cidade de São Paulo PROIBIU morrer."
+   - Virada: o cemitério lotou e a regra ambiental travava um novo; o projeto pedia que todos "cuidassem bem da saúde
+     pra não morrer", sem pena nenhuma. Era protesto, e funcionou como pressão pelo cemitério novo.
+   - Cuidado: não mostrar nem nomear o prefeito; ele vira "o prefeito" genérico.
+   - Fontes: https://www.heraldnet.com/news/brazilian-mayors-ban-on-death-makes-point/ (AP, 13/12/2005)
+     · https://www.gazetasp.com.br/estilo-de-vida/a-cidade-de-sp-em-que-o-prefeito-quis-proibir-a-morte/
+3. **india-descalca**: a Índia desistiu da Copa de 1950, no Brasil, porque queria jogar descalça? É mito. `checado`
+   - Gancho: "Espera. Um país desistiu da Copa no Brasil por causa de CHUTEIRA?"
+   - Virada: a FIFA nem exigia chuteira na época; o motivo real foi o custo da viagem, a indecisão da federação e as
+     Olimpíadas valendo mais pra eles. A Índia nunca mais chegou perto de uma Copa.
+   - Fontes: https://scroll.in/field/1024901/not-barefoot-but-cold-feet-the-events-that-led-to-indias-absence-at-1950-fifa-world-cup-in-brazil
+     · https://www.si.com/soccer/2018/02/25/world-cup-countdown-17-weeks-go-did-india-drop-out-1950-because-they-refused-wear-boots
+4. **guerra-da-lagosta**: Brasil x França quase em guerra por causa de lagosta (1961–1963). `checado` (menos a frase)
+   - Gancho: "Espera. O Brasil mandou navio de guerra... por causa de LAGOSTA."
+   - Virada: a briga era se a lagosta rasteja no fundo (então é do Brasil, plataforma continental) ou nada (então é de
+     quem pescar). O Brasil mobilizou Marinha e Aeronáutica em fevereiro de 1963.
+   - Só use "o Brasil não é um país sério não foi o De Gaulle" se 2 fontes confirmarem (a primeira não confirmou).
+   - Fontes: https://en.wikipedia.org/wiki/Lobster_War · https://repositorio.unb.br/bitstream/10482/5242/1/ARTIGO_GuerraLagostaOutrasGuerras.pdf
+5. **furto-banco-central**: o túnel até o cofre do Banco Central em Fortaleza (agosto de 2005). `checar` (túnel e fachada)
+   - Gancho: "Espera. Eles cavaram um TÚNEL até o cofre do Banco Central."
+   - Virada: a fachada era uma empresa de grama sintética; levaram cerca de R$ 160 milhões; só R$ 32 milhões voltaram.
+   - Cuidado: envolvidos vivos → quadrilha genérica, sem nomes nem rostos reais.
+   - Fontes: https://en.wikipedia.org/wiki/Banco_Central_burglary_at_Fortaleza
+     · https://diariodonordeste.verdesmares.com.br/seguranca/furto-ao-banco-central-em-fortaleza-o-crime-que-entrou-para-a-historia-completa-20-anos-relembre-1.3677472
+6. **jingle-bells-no-espaco**: a primeira música tocada no espaço foi Jingle Bells (Gemini 6, dezembro de 1965).
+   `checado` (o aviso de "objeto em órbita polar" e a música; a piada do Papai Noel, confirme na 2ª fonte)
+   - Janela: 12/12 a 20/12.
+   - Gancho: "Espera. Dois astronautas avisaram a NASA que viram um OVNI."
+   - Virada: era o Papai Noel; eles tinham levado escondido uma gaita e sininhos e tocaram Jingle Bells. Os
+     instrumentos estão no Smithsonian.
+   - Fontes: https://airandspace.si.edu/stories/editorial/tom-staffords-jingle-bells-and-wally-schirras-harmonica
+     · https://www.smithsonianmag.com/history/christmas-cards-109444898/
+7. **tregua-de-natal**: na trégua de Natal de 1914, soldados inimigos pararam a guerra e jogaram futebol. `checar`
+   - Janela: 18/12 a 25/12.
+   - Gancho: "Espera. A Primeira Guerra PAROU pra um jogo de futebol."
+   - Virada: os comandantes proibiram e nunca mais se repetiu.
+8. **pele-parou-a-guerra**: o Pelé parou uma guerra na Nigéria em 1969? Mito ou verdade. `checar`
+   - Gancho: "Espera. Dizem que o Pelé PAROU uma guerra."
+9. **ilha-das-cobras**: a Ilha da Queimada Grande, onde é proibido desembarcar. `checar`
+   - Gancho: "Espera. Tem uma ilha no Brasil onde é PROIBIDO pisar." Virada: a "uma cobra por metro quadrado" é
+     exagero (mito vs fato).
+10. **ano-de-445-dias**: o ano de 46 a.C. teve 445 dias. `checar` · Janela: 26/12 a 31/12.
+11. **dez-dias-sumiram**: em 1582, 10 dias sumiram do calendário (Portugal, e o Brasil junto). `checar` · Janela: 26/12 a 02/01.
+12. **polvo-paul**: o polvo que acertou os jogos da Copa de 2010. `checar`
+13. **pais-que-nao-existia**: Poyais, o golpista que vendeu terras num país inventado (1822). `checar`
+14. **guerra-dos-emus**: o exército da Austrália perdeu uma "guerra" para emus (1932). `checar`
+15. **praga-da-danca**: em 1518, uma cidade não conseguia parar de dançar. `checar`
+
+## Fontes da pesquisa de tendências
+- https://olhardigital.com.br/2026/11/20/internet-e-redes-sociais/tiktok-revela-os-assuntos-que-mais-cresceram-entre-jovens-em-2026
+- https://www.tubefilter.com/2026/01/14/tiktok-next-2026-ad-trends-discovery-curiosity/
+- https://www.revid.ai/case-studies/tiktok-2026-year-in-review
+- https://metricool.com/youtube-trends/
+- https://www.socialmediatoday.com/news/tiktok-highlights-2026-holiday-trends/875560/
+- https://newengen.com/insights/tiktok-trends/
+- https://fluxnote.io/guides/viral-history-tiktok-ideas-2026
