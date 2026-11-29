@@ -27,6 +27,8 @@ workspace na nuvem, no repositório do GitHub e no conector do Metricool. Fale c
   fuso America/Sao_Paulo.
 
 ## Uma execução
+Em cada passo abaixo, registre a etapa no Estúdio (seção "Estúdio ao vivo", mais abaixo): é por lá que o Matheus acompanha.
+
 1. **Horários primeiro.** Para o dia que vai ser preenchido (a rotina da madrugada preenche o próprio dia), chame
    `getScheduledPosts` e `getBestTimeToPostByNetwork` para instagram e tiktok. Em cada rede, os horários do dia são as duas
    horas de maior volume, com pelo menos 3 h entre elas. No máximo 2 posts por dia em cada rede, contando os já
@@ -76,6 +78,29 @@ workspace na nuvem, no repositório do GitHub e no conector do Metricool. Fale c
 10. **Fechamento.** Escreva `posts/<slug>.md`, adicione os temas ao `topics.md`, faça commit no `main`. Mande um resumo
     curto (`SendUserMessage`): títulos, horários em cada rede e qualquer problema. Não mande os vídeos, a menos que ele
     peça.
+
+## Estúdio ao vivo (o Matheus acompanha por aqui)
+A página **Estúdio Curiosidades** (https://claude.ai/artifact/4TtabuzaSX63z3drfBkLss) mostra o prédio do estúdio com uma
+sala por etapa e o acervo no porão; os personagens acordam e trabalham conforme o diário que a rotina escreve. Custa pouco:
+uma chamada curta por etapa.
+- Carregue a ferramenta uma vez: ToolSearch `select:ArtifactData`.
+- A cada etapa, **crie um documento novo** (nunca atualize nem apague os antigos): `ArtifactData` com action `set`, url
+  acima, collection `eventos`, doc_id `AAAAMMDDTHHMMSS-<etapa>` (hora de Brasília) e data
+  `{"t": "<saída de TZ=America/Sao_Paulo date -Iseconds>", "rodada": "<AAAA-MM-DD do dia preenchido>", "etapa": "<chave>",
+  "texto": "<frase curta em minúsculas: o que está acontecendo>", "video": 1, "videos": 2, "tema": "<título curto>"}`.
+- Chaves de `etapa`, na ordem (cada uma acende uma sala): `horarios` (conferindo os horários), `tema` (tema e checagem
+  dos fatos), `roteiro`, `narracao`, `cenas` (timing, cenários, framecheck, stills), `render`, `som`, `legendas`
+  (legendas, finish, QA, capa), `publicacao` (ramo media + Metricool), `fim` (rodada encerrada: todo mundo comemora) e
+  `erro` (parou por um problema; o `texto` diz qual, por exemplo "a narração falhou: falta o segredo ELEVENLABS_API_KEY").
+- Extras: em `horarios` e em `fim`, mande também `"agenda": [{"rede": "instagram" ou "tiktok", "hora": "HH:MM",
+  "tema": "...", "status": "agendado" ou "livre"}]` com os posts do dia (os que já existiam e os novos); em `narracao`,
+  `"fala"` com o gancho ("Espera."); no `render`, `"progresso"` (0 a 1) quando conferir a contagem de quadros (no máximo
+  um documento a cada ~10 min).
+- Dia cheio (nenhum vídeo a fazer): `horarios` e depois `fim` com `"videos": 0` e a agenda do dia.
+- Quando um vídeo for agendado nas duas redes, crie também `acervo/<slug>` (collection `acervo`, doc_id = slug):
+  `{"slug": "<slug>", "tema": "<título>", "rotulo": "<até 14 letras, vai na lombada da fita>", "data": "AAAA-MM-DD",
+  "instagram": "HH:MM", "tiktok": "HH:MM"}`. É isso que soma a contagem de vídeos no acervo.
+- Se uma escrita no Estúdio falhar, siga em frente: ele é só para ver e nunca trava a produção.
 
 ## Estilo do texto do post
 Informal e em minúsculas, como uma pessoa escreveria: o gancho, uma linha de contexto, uma pergunta para quem assiste,
