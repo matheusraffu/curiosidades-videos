@@ -23,7 +23,7 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
 
 ## Lista (na ordem)
 
-1. **camisa-amarela**: a camisa amarela da seleção foi desenhada por um torcedor do Uruguai. `checado`
+1. **camisa-amarela**: a camisa amarela da seleção foi desenhada por um torcedor do Uruguai. `checado` · `feito: 2026-11-30`
    - Gancho: "Espera. Quem desenhou a camisa do Brasil torcia pro URUGUAI."
    - Virada: a seleção jogava de branco; depois do Maracanazo (1950) largou a camisa "azarada" e fez um concurso
      (Correio da Manhã, 1953). Ganhou Aldyr Garcia Schlee, 19 anos, de Jaguarão, na fronteira, que torcia pro Uruguai.

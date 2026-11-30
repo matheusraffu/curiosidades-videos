@@ -10,3 +10,4 @@
 | 2026-11-28 | "A Guerra dos Mundos" (1938): o pânico do rádio que foi exagero dos jornais | guerra-dos-mundos |
 | 2026-11-29 | Barbados x Granada (1994): o gol contra de propósito por causa do gol de ouro que valia dois | gol-contra |
 | 2026-11-29 | A fuga de Alcatraz (1962): cabeças falsas, colheres e um bote de capas de chuva | fuga-de-alcatraz |
+| 2026-11-30 | A camisa amarela (1953): quem desenhou a amarelinha, Aldyr Schlee, torcia pro Uruguai; o 1º título (1958) foi de azul | camisa-amarela |
