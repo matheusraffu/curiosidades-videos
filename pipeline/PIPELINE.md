@@ -2,7 +2,12 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
-`references/gol-contra/` (the 149-a-0 stadium re-dressed: football kits, the scoreboard with team colours and names, own goals,
+`references/camisa-amarela/` and `references/india-descalca/` (30/11: the gol-contra world as the 1950 Maracanã, the
+office as a newsroom or the federation, the desk; story.js has `popF`, a pop placed by frame pixels and frame-width fraction;
+`cam_ext.js`: Uruguay/Sweden flags, a shirt icon in any colours with a red X, the kit sketch that colours itself in, the four
+flag colours, the 1953 contest page, the border map, BRASIL × UY/SE; `ind_ext.js` (append after cam_ext.js): the Indian flag,
+an old boot, the Asian slot sheet, the FIFA rule page, the sea route with a ship, an empty purse, an alarm clock, a telegram;
+barefoot players = socks and boots in skin tones), `references/gol-contra/` (the 149-a-0 stadium re-dressed: football kits, the scoreboard with team colours and names, own goals,
 the golden goal) and `references/fuga-de-alcatraz/` (the cell with a corridor and a sleeping lump, Alcatraz island at night
 and dawn, the desk; `dom_ext.js` cards: dummy head, vent, spoon, drill, recipe, torch beam, raft, FBI file, a hand-written
 letter, both flags, versus, the rules sheet, a double arrow), `references/taca-do-tri/` and `references/guerra-dos-mundos/` (story.js with the per-place dissolves and stamps sized to

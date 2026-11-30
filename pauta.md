@@ -35,9 +35,12 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
    - Virada: o cemitério lotou e a regra ambiental travava um novo; o projeto pedia que todos "cuidassem bem da saúde
      pra não morrer", sem pena nenhuma. Era protesto, e funcionou como pressão pelo cemitério novo.
    - Cuidado: não mostrar nem nomear o prefeito; ele vira "o prefeito" genérico.
+   - 30/11: pulado nesta rodada (precisa de cenário novo, cidade e cemitério; e as fontes divergem sobre pena e ano:
+     Wikipedia diz projeto de 2005 com multa/prisão para parentes; Alesp 2007 diz "lei" e verba de R$ 200 mil para cemitério
+     novo em dez/2007). Confirmar pena e desfecho em mais uma fonte antes do roteiro.
    - Fontes: https://www.heraldnet.com/news/brazilian-mayors-ban-on-death-makes-point/ (AP, 13/12/2005)
      · https://www.gazetasp.com.br/estilo-de-vida/a-cidade-de-sp-em-que-o-prefeito-quis-proibir-a-morte/
-3. **india-descalca**: a Índia desistiu da Copa de 1950, no Brasil, porque queria jogar descalça? É mito. `checado`
+3. **india-descalca**: a Índia desistiu da Copa de 1950, no Brasil, porque queria jogar descalça? É mito. `checado` · `feito: 2026-11-30`
    - Gancho: "Espera. Um país desistiu da Copa no Brasil por causa de CHUTEIRA?"
    - Virada: a FIFA nem exigia chuteira na época; o motivo real foi o custo da viagem, a indecisão da federação e as
      Olimpíadas valendo mais pra eles. A Índia nunca mais chegou perto de uma Copa.
