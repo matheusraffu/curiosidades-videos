@@ -2,7 +2,16 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
-`references/camisa-amarela/` and `references/india-descalca/` (30/11: the gol-contra world as the 1950 Maracanã, the
+`references/proibido-morrer/` (01/12: the `cidade` set, a small Brazilian town built from `K.house` rows, a church, a square with
+benches and a flower bed, the municipal cemetery with packed graves, a drawer wall and the gate sign, a fenced empty field and a
+reservoir; `interior` with the PREFEITO / CÂMARA MUNICIPAL plates; `pm_ext.js`: the bill, the town paper, the health poster,
+NÃO HÁ VAGAS, the water-source map, the environmental rule, a globe, foreign papers, a money sack, an envelope) and
+`references/guerra-da-lagosta/` (01/12: the `mar` set, sea and coast with palms, French lobster boats and warships placed per shot
+with `S.pose()` and `flagOn()`; the `fundo` sea floor; `lag_ext.js`: a spiny lobster card that walks/swims/hops with moods, a
+kangaroo with wings, the French flag, the Northeast map with the continental shelf, the 1963 paper, the 1964 agreement, a
+carnival mask, a lobster dinner; audio.py: a musette for France, a batucada for Carnival). Desk shots: keep the paper in the
+upper two thirds (camera [0, 1.78, 0.56] looking at [0, 0, 0.2]) and put that shot's captions at 1400, on the wood.
+Older references: `references/camisa-amarela/` and `references/india-descalca/` (30/11: the gol-contra world as the 1950 Maracanã, the
 office as a newsroom or the federation, the desk; story.js has `popF`, a pop placed by frame pixels and frame-width fraction;
 `cam_ext.js`: Uruguay/Sweden flags, a shirt icon in any colours with a red X, the kit sketch that colours itself in, the four
 flag colours, the 1953 contest page, the border map, BRASIL × UY/SE; `ind_ext.js` (append after cam_ext.js): the Indian flag,

@@ -49,11 +49,13 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      Olimpíadas valendo mais pra eles. A Índia nunca mais chegou perto de uma Copa.
    - Fontes: https://scroll.in/field/1024901/not-barefoot-but-cold-feet-the-events-that-led-to-indias-absence-at-1950-fifa-world-cup-in-brazil
      · https://www.si.com/soccer/2018/02/25/world-cup-countdown-17-weeks-go-did-india-drop-out-1950-because-they-refused-wear-boots
-4. **guerra-da-lagosta**: Brasil x França quase em guerra por causa de lagosta (1961–1963). `checado` (menos a frase)
+4. **guerra-da-lagosta**: Brasil x França quase em guerra por causa de lagosta (1961–1963). `checado` (menos a frase) · `feito: 2026-12-01`
    - Gancho: "Espera. O Brasil mandou navio de guerra... por causa de LAGOSTA."
    - Virada: a briga era se a lagosta rasteja no fundo (então é do Brasil, plataforma continental) ou nada (então é de
      quem pescar). O Brasil mobilizou Marinha e Aeronáutica em fevereiro de 1963.
    - Só use "o Brasil não é um país sério não foi o De Gaulle" se 2 fontes confirmarem (a primeira não confirmou).
+   - 01/12: feito, sem a frase do De Gaulle (nenhuma fonte lida confirmou). O canguru foi do comandante (depois almirante) Paulo de
+     Castro Moreira da Silva (Gazeta do Povo, Revista Marítima); o Carnaval está na Wikipedia e na Revista Marítima Brasileira.
    - Fontes: https://en.wikipedia.org/wiki/Lobster_War · https://repositorio.unb.br/bitstream/10482/5242/1/ARTIGO_GuerraLagostaOutrasGuerras.pdf
 5. **furto-banco-central**: o túnel até o cofre do Banco Central em Fortaleza (agosto de 2005). `checar` (túnel e fachada)
    - Gancho: "Espera. Eles cavaram um TÚNEL até o cofre do Banco Central."
