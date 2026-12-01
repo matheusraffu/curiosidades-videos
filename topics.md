@@ -12,3 +12,4 @@
 | 2026-11-29 | A fuga de Alcatraz (1962): cabeças falsas, colheres e um bote de capas de chuva | fuga-de-alcatraz |
 | 2026-11-30 | A camisa amarela (1953): quem desenhou a amarelinha, Aldyr Schlee, torcia pro Uruguai; o 1º título (1958) foi de azul | camisa-amarela |
 | 2026-11-30 | A Índia e a Copa de 1950: o mito de que desistiu por causa de chuteira (a FIFA nem exigia; o motivo foi viagem, tempo e a Olimpíada) | india-descalca |
+| 2026-12-01 | Biritiba Mirim (2005): o prefeito mandou à Câmara um projeto "proibindo morrer" porque o cemitério lotou e a regra de manancial travava outro; era protesto, e em 2007 saiu verba para um cemitério novo | proibido-morrer |

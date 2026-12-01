@@ -30,7 +30,7 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
    - Final: "A amarelinha nasceu de uma derrota. Você sabia?"
    - Fontes: https://museudofutebol.org.br/en/exposicoes/the-history-of-the-canarinho-shirt-how-the-yellow-gold-came-to-dress-brazil/
      · https://en.mercopress.com/2018/11/21/uruguay-maracana-and-the-brazilian-national-team-jersey-verde-e-amarela
-2. **proibido-morrer**: a cidade de SP que tentou proibir os moradores de morrer (Biritiba-Mirim, 2005). `checado`
+2. **proibido-morrer**: a cidade de SP que tentou proibir os moradores de morrer (Biritiba-Mirim, 2005). `checado` · `feito: 2026-12-01`
    - Gancho: "Espera. Uma cidade de São Paulo PROIBIU morrer."
    - Virada: o cemitério lotou e a regra ambiental travava um novo; o projeto pedia que todos "cuidassem bem da saúde
      pra não morrer", sem pena nenhuma. Era protesto, e funcionou como pressão pelo cemitério novo.
@@ -38,6 +38,9 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
    - 30/11: pulado nesta rodada (precisa de cenário novo, cidade e cemitério; e as fontes divergem sobre pena e ano:
      Wikipedia diz projeto de 2005 com multa/prisão para parentes; Alesp 2007 diz "lei" e verba de R$ 200 mil para cemitério
      novo em dez/2007). Confirmar pena e desfecho em mais uma fonte antes do roteiro.
+   - 01/12: feito. A pena ficou fora do roteiro (AP: "sem pena para quem morrer"; Wikipedia fala em multa). Desfecho confirmado em 2
+     fontes (Olhar Digital: PL 067/2005, nunca virou lei; ALESP: R$ 200 mil do estado em dez/2007). Cenário novo: cidade e cemitério
+     em `references/proibido-morrer/world.js` (set `cidade`).
    - Fontes: https://www.heraldnet.com/news/brazilian-mayors-ban-on-death-makes-point/ (AP, 13/12/2005)
      · https://www.gazetasp.com.br/estilo-de-vida/a-cidade-de-sp-em-que-o-prefeito-quis-proibir-a-morte/
 3. **india-descalca**: a Índia desistiu da Copa de 1950, no Brasil, porque queria jogar descalça? É mito. `checado` · `feito: 2026-11-30`

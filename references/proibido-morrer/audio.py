@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Stems for "Proibido morrer" (Biritiba Mirim, 2005) (stems only; levels are set by mix.py, under the voice):
+  work/music.wav  hush and tiptoes for the whisper, a stab on PROIBIR, the sneaky caper (D minor), the bright D-major caper
+                  for the little town and the square's gymnastics, stabs on the stamps (PROIBIDO, LOTADO, NÃO PODE), a sad
+                  trombone for "não cabia" and "nunca virou lei", a watery pad with glock drops for the water source, a tense
+                  pad for the rule, a warm swell for the money and the message, a button on the question.
+  work/sfx.wav    birds and a breeze under the town shots, the shh, whooshes on place changes, stamps, card pops, page flips,
+                  pen scribbles, the padlock clack, the bulb ting, a murmur in the council, coins, the envelope, the check."""
+import json
+import os
+import numpy as np
+from dsp import (SR, TAU, ns, tt, rng, lp, hp, bp, colored, smooth_noise, fades, phase, modal, pan, st, place,
+                 read_wav, write_wav, make_ir, convolve_st, reson)
+from instruments import m2f, brass, glock, vibes, musicbox, triangle, snare, snare_roll, cymbal, timpani, brush, pluck, pad, fife
+import sfx_gen as G
+from lib149 import (kick, rim, tick, ting, pop, poof, stamp_thunk, paper_rip, page_flip, scribble, gavel, gulp,
+                    slide_whistle, impact, gasp, groan, cheer, glass, popper)
+
+pn = lambda x, p=0.0: pan(x if np.ndim(x) == 1 else np.asarray(x).mean(0), p)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+W = lambda *p: os.path.join(ROOT, "work", *p)
+voice, sr = read_wav(W("voice.wav"))
+assert sr == SR
+N = voice.shape[1]
+DUR = N / SR
+TL = json.load(open(W("timeline.json")))
+C = TL["cues"]
+ST = dict(C["starts"])
+norm = lambda x: x / (np.max(np.abs(x)) + 1e-12)
+_cache = {}
+def cached(key, fn):
+    if key not in _cache: _cache[key] = fn()
+    return _cache[key]
+
+# ================================================================================ the caper (swing 4/4, D minor)
+BPM = 120.0
+BEAT = 60.0 / BPM
+BAR = 4 * BEAT
+SW = 0.64
+PROG = ["Dm", "Bb", "Gm", "A7"]
+MAJ = ["D", "G", "A7", "D"]
+CH = {"Dm": [62, 65, 69], "Bb": [62, 65, 70], "Gm": [62, 67, 70], "A7": [61, 64, 67, 69], "D": [62, 66, 69], "G": [62, 67, 71]}
+WALK = {"Dm": [38, 41, 45, 35], "Bb": [34, 38, 41, 42], "Gm": [43, 46, 38, 44], "A7": [45, 40, 43, 39], "D": [38, 42, 45, 44], "G": [43, 47, 38, 44]}
+TUNE = [[(0, 69, 0.8), (SW, 70, 0.3), (1, 69, 0.8), (2, 74, 0.8), (3, 72, 0.45), (3 + SW, 69, 0.6)],
+        [(0, 70, 0.8), (1, 74, 0.8), (2, 77, 1.1), (3, 76, 0.5), (3 + SW, 74, 0.6)],
+        [(0, 70, 0.8), (SW, 69, 0.3), (1, 67, 0.8), (2, 70, 0.8), (3, 74, 1.0)],
+        [(0, 73, 0.8), (1, 76, 0.8), (2, 79, 0.6), (2 + SW, 77, 0.3), (3, 76, 0.9)]]
+TUNE_MAJ = [[(0, 66, 0.8), (SW, 67, 0.3), (1, 69, 0.8), (2, 74, 0.8), (3, 71, 0.45), (3 + SW, 69, 0.6)],
+            [(0, 71, 0.8), (1, 74, 0.8), (2, 79, 1.1), (3, 78, 0.5), (3 + SW, 76, 0.6)],
+            [(0, 73, 0.8), (SW, 76, 0.3), (1, 79, 0.8), (2, 76, 0.8), (3, 73, 1.0)],
+            [(0, 74, 0.8), (1, 78, 0.8), (2, 81, 0.6), (2 + SW, 78, 0.3), (3, 74, 0.9)]]
+
+
+def ride(vel, r):
+    d = 0.5; t = tt(d)
+    y = hp(r.standard_normal(len(t)), 5500) * np.exp(-t / 0.09) + 0.25 * modal(d, [(5200, 1, 0.18), (7400, 0.6, 0.12)], r)
+    return y * vel * 0.5
+
+
+def caper(m, r, t0, t1, anchor, tune=True, drums=True, bass=True, comp=True, gain=1.0, double=False, prog=None, tunes=None):
+    """the band from t0 to t1 on a bar grid anchored at `anchor`"""
+    prog = prog or PROG
+    tunes = tunes or TUNE
+    b0 = int(np.floor((t0 - anchor) / BAR)) - 1
+    for b in range(b0, int(np.ceil((t1 - anchor) / BAR)) + 1):
+        bt, ch = anchor + b * BAR, prog[b % len(prog)]
+        for k in range(4):
+            tk = bt + k * BEAT
+            if bass:
+                for sub in ((0, SW) if double else (0,)):
+                    ts = tk + sub * BEAT
+                    if t0 - 1e-6 <= ts < t1:
+                        note = WALK[ch][k] if sub == 0 else WALK[ch][k] + 7
+                        b_ = cached(("pz", note), lambda: pluck(m2f(note), 0.9, rng(note + 3), dur=0.5, bright=0.18, pos=0.22))
+                        place(m, pn(b_, 0.05), ts, 0.85 * gain * (0.8 if sub else 1.0))
+            if drums and t0 - 1e-6 <= tk < t1:
+                place(m, pn(ride(0.55 if k % 2 else 0.42, r), 0.3), tk, 0.6 * gain)
+                if tk + SW * BEAT < t1: place(m, pn(ride(0.3, r), 0.3), tk + SW * BEAT, 0.6 * gain)
+                if k % 2: place(m, pn(brush(0.55, r, 0.3, swish=True), -0.2), tk, 0.7 * gain)
+                if k == 0: place(m, kick(0.45, r), tk, 0.55 * gain)
+                if double: place(m, pn(snare(0.25, r, 0.16, snappy=0.6), -0.1), tk + SW * BEAT, 0.5 * gain)
+            if comp and k in (1, 3) and t0 - 1e-6 <= tk < t1:
+                for n_ in CH[ch]:
+                    p_ = cached(("cp", n_), lambda: pluck(m2f(n_), 0.45, rng(n_ + 11), dur=0.22, bright=0.55, pos=0.13))
+                    place(m, pn(p_, -0.3), tk + 0.004 * (n_ % 3), 0.32 * gain)
+        if tune:
+            for bb, note, d in tunes[b % 4]:
+                tn = bt + bb * BEAT
+                if t0 - 1e-6 <= tn < t1:
+                    v = cached(("vb", note, d), lambda: vibes(m2f(note), 0.55, rng(note), dur=d * BEAT + 0.5, damp=d * BEAT + 0.05))
+                    place(m, pn(v, 0.25), tn, 0.5 * gain)
+
+
+def chord_pad(m, r, chord, t0, t1, vel=0.4, warm=900, oct_=0, att=0.5):
+    if t1 <= t0: return
+    place(m, pad([m2f(n + oct_) for n in chord], t1 - t0, vel, r, att=att, rel=0.8, warm=warm, detune=6), t0, 1.0)
+
+
+def stab(m, r, notes, t, vel=0.9, dur=0.32, cym=True, timp=None):
+    for i, n in enumerate(notes):
+        place(m, pn(brass(m2f(n), dur, vel, rng(int(n) + 3), kind="stab"), (i - len(notes) / 2) * 0.12), t + 0.004 * i, 0.55)
+    if cym: place(m, pn(cymbal(0.55, r, 1.8, 1.0), 0.15), t, 0.5)
+    if timp: place(m, timpani(m2f(timp), 0.9, r, 1.6), t, 0.8)
+
+
+def sad_trombone(m, r, t0):
+    for i, (n, d) in enumerate([(55, 0.36), (54, 0.36), (53, 0.36), (52, 1.1)]):
+        y = brass(m2f(n), d, 0.75, rng(40 + i), kind="horn", scoop=-30, fall=(-1.5 if i == 3 else 0))
+        if i == 3: y *= 1 + 0.25 * np.sin(TAU * 5.5 * np.arange(len(y)) / SR)
+        place(m, pn(y, 0.1), t0 + i * 0.4, 0.7)
+
+
+def tiptoe(m, t0, notes=(45, 50, 52), gap=0.35, gain=0.55):
+    for i, n in enumerate(notes): place(m, pluck(m2f(n), 0.6, rng(80 + i + n), dur=0.4, bright=0.2), t0 + i * gap, gain)
+
+
+def build_music():
+    r = rng(2005)
+    m = np.zeros((2, N + SR))
+    # ---- hook: hush + tiptoes; PROIBIR: a stab; the sneaky caper under "o motivo"
+    chord_pad(m, r, [50, 53, 57], 0.0, C["proibir0"] + 0.2, vel=0.35, warm=700)
+    tiptoe(m, 0.22, (45, 50), 0.4, 0.6)
+    tiptoe(m, ST["hookB"] + 0.1, (50, 52, 53), 0.3, 0.5)
+    stab(m, r, [62, 65, 69, 74], C["proibir0"], 1.0, 0.45, timp=38)
+    caper(m, r, C["proibir0"] + 0.35, ST["y2005"], C["proibir0"] + 0.35, gain=0.9)
+    for i, n in enumerate((81, 85, 88)): place(m, pn(glock(m2f(n), 0.4, rng(300 + i), 0.6), 0.2), C["todo"] + i * 0.12, 0.35)
+    # ---- 2005, the little town near the capital: the bright caper
+    caper(m, r, ST["y2005"], ST["prefeito"], ST["y2005"], prog=MAJ, tunes=TUNE_MAJ, gain=0.95)
+    # ---- the mayor sends the bill: tiptoeing caper; PROIBIDO: big stab
+    caper(m, r, ST["prefeito"], C["proibido3"] - 0.05, ST["prefeito"], drums=False, gain=0.85)
+    stab(m, r, [61, 64, 67, 70], C["proibido3"], 1.0, 0.45, timp=37)
+    # ---- imagine reading it; the square does gymnastics: the bright caper (double time for the exercise)
+    chord_pad(m, r, [50, 54, 57], C["proibido3"] + 0.4, ST["jornal"] + 0.3, vel=0.25, warm=800)
+    caper(m, r, ST["jornal"], ST["saude"], ST["jornal"], prog=MAJ, tunes=TUNE_MAJ, drums=False, gain=0.85)
+    caper(m, r, ST["saude"], ST["detalhe"], ST["saude"], prog=MAJ, tunes=TUNE_MAJ, double=True, gain=0.95)
+    # ---- the catch: hush; LOTADO: stab; no room: the sad trombone
+    chord_pad(m, r, [50, 53, 57], ST["detalhe"], C["lotado"], vel=0.3, warm=700)
+    tiptoe(m, ST["detalhe"] + 0.15, (45, 48, 50), 0.32, 0.5)
+    stab(m, r, [62, 65, 68, 74], C["lotado"], 1.0, 0.45, timp=38)
+    sad_trombone(m, r, C["cabia"] + 0.05)
+    # ---- a new one? a question; NÃO PODE: a low stab
+    chord_pad(m, r, [43, 46, 50], ST["novo"], ST["manancial"], vel=0.28, warm=650)
+    for i, n in enumerate((74, 76)): place(m, pn(vibes(m2f(n), 0.5, rng(n), 0.8), 0.2), C["novo8"] + i * 0.18, 0.45)
+    stab(m, r, [50, 53, 56], C["podia"], 0.9, 0.45, cym=False, timp=38)
+    # ---- the water source: a watery pad, glock drops
+    chord_pad(m, r, [50, 55, 59, 62], ST["manancial"], ST["regras"], vel=0.3, warm=1100, att=0.8)
+    for i, n in enumerate((86, 83, 81, 79, 83, 86, 88)): place(m, pn(glock(m2f(n), 0.45, rng(400 + i), 0.8), 0.25 * (-1) ** i), ST["manancial"] + 0.3 + i * 0.55, 0.32)
+    for i, n in enumerate((81, 79, 76, 74)): place(m, pn(glock(m2f(n), 0.45, rng(500 + i), 0.9), 0.15), C["agua"] + 0.2 + i * 0.22, 0.35)
+    # ---- the rule blocks it: a tense pad, the padlock stab
+    chord_pad(m, r, [38, 44, 50], ST["regras"], ST["ideia"], vel=0.38, warm=650)
+    stab(m, r, [50, 56, 62], C["travavam"], 0.85, 0.36, cym=False, timp=38)
+    # ---- the idea: tiptoes, the bulb sparkle; better nobody dies: big stab
+    chord_pad(m, r, [50, 53, 57], ST["ideia"], C["morrer11"], vel=0.28, warm=700)
+    tiptoe(m, ST["ideia"] + 0.15, (45, 50, 52), 0.3, 0.5)
+    for i, n in enumerate((74, 78, 81, 86)): place(m, glock(m2f(n), 0.5, rng(n), 1.0), C["enterrar"] + 0.2 + i * 0.07, 0.4)
+    stab(m, r, [62, 65, 69, 74], C["morrer11"] - 0.18, 1.0, 0.45, timp=38)
+    # ---- anyone take it seriously? hush; NÃO!: a bright stab; the protest: the double-time caper
+    chord_pad(m, r, [50, 53, 57], ST["serio"], C["nao13"], vel=0.26, warm=700)
+    stab(m, r, [62, 66, 69, 74], C["nao13"], 0.9, 0.32, timp=None)
+    caper(m, r, ST["protesto"], ST["naolei"], ST["protesto"], double=True, gain=0.95)
+    # ---- it never became law: the sad trombone; of course nobody stopped dying: tiptoes
+    sad_trombone(m, r, C["lei15"] + 0.1)
+    chord_pad(m, r, [43, 46, 50], ST["claro"], ST["dinheiro"], vel=0.22, warm=600)
+    tiptoe(m, C["claro"] + 0.1, (50, 48, 45), 0.3, 0.5)
+    # ---- two years later: the warm swell, the bright caper for the money, a stab on NOVO
+    chord_pad(m, r, [50, 54, 57, 62], ST["dinheiro"], C["dinheiro"], vel=0.3, warm=1000, att=0.8)
+    caper(m, r, C["dinheiro"], ST["recado"], C["dinheiro"], prog=MAJ, tunes=TUNE_MAJ, gain=0.95)
+    stab(m, r, [62, 66, 69, 74], C["novo16"], 0.95, 0.4, timp=38)
+    # ---- not banned... but the message got through: a warm pad, a bright stab on CHEGOU
+    chord_pad(m, r, [50, 55, 59], ST["recado"], ST["voce"], vel=0.3, warm=900, att=0.8)
+    stab(m, r, [62, 66, 69, 74], C["chegou"], 0.85, 0.36, cym=True, timp=None)
+    # ---- the question: hush, the button
+    chord_pad(m, r, [50, 53, 57], ST["voce"], DUR, vel=0.25, warm=700)
+    end = C["comenta"] + 0.2
+    for i, n in enumerate((62, 65, 69, 74)): place(m, pn(vibes(m2f(n), 0.5, rng(n), 1.2), 0.2), end + i * 0.06, 0.55)
+    place(m, pluck(m2f(38), 0.9, rng(3), dur=0.6, bright=0.2), end, 0.8)
+    return fades(m[:, :N], 0.004, 0.25)
+
+
+# ================================================================================ SFX
+def shh(r, d=0.55):
+    t = tt(d); nz = r.standard_normal(len(t))
+    env = np.clip(t / 0.08, 0, 1) * np.exp(-np.clip(t - 0.25, 0, None) / 0.12)
+    return bp(nz, 2400, 7500, 2) * env * 0.5
+
+
+def coins(r, n=6):
+    y = np.zeros(ns(0.9))
+    for i in range(n):
+        c = G.clink(r, f0=2400 + 900 * r.random(), dur=0.12)
+        i0 = ns(0.06 * i + 0.02 * r.random()); seg = c[: len(y) - i0]; y[i0:i0 + len(seg)] += seg * 0.6
+    return y
+
+
+def clack(r):
+    a = bp(r.standard_normal(ns(0.08)), 1200, 6000, 1) * np.exp(-tt(0.08) / 0.012)
+    b = 0.6 * modal(0.3, [(1800, 1, 0.05), (2900, 0.5, 0.04)], r)
+    y = np.zeros(max(len(a), len(b))); y[: len(a)] += a; y[: len(b)] += b
+    return y * 0.8
+
+
+def build_sfx():
+    r = rng(28)
+    s = np.zeros((2, N + SR))
+    P = lambda x, t, g=1.0, p=0.0: place(s, pn(x, p), t, g)
+    cuts, sets = C["cuts"], C["sets"]
+    for k in range(1, len(cuts)):
+        if sets[k] != sets[k - 1]: P(G.whoosh(0.35, r, peak=0.2), cuts[k] - 0.12, 0.28, (k % 2) * 0.4 - 0.2)
+    # the town: birds and a breeze under every outdoor shot
+    for k in range(len(cuts)):
+        if sets[k] != "cidade": continue
+        a, b = cuts[k], cuts[k + 1] if k + 1 < len(cuts) else DUR
+        P(G.bird_chirps(b - a + 0.2, r, density=0.5), a, 0.22, 0.3); P(G.breeze(b - a + 0.2, r, level=0.6), a, 0.16)
+    # the council chamber: a murmur
+    P(G.babble(ST["nao"] - ST["serio"] + 0.2, r, 140, 1.0), ST["serio"], 0.18)
+    # hook: shh, the stamp
+    P(shh(r), C["psiu"] + 0.02, 0.5)
+    P(stamp_thunk(r), C["proibir0"], 0.85)
+    # the reason: the question mark, the title
+    P(pop(r, 1600), C["pior"], 0.4); P(pop(r, 1100), C["todo"], 0.45)
+    # 2005, the title, the map with the road and the pin
+    P(pop(r, 1200), C["y2005"], 0.45); P(pop(r, 1100), C["biritiba"], 0.45); P(pop(r, 1000), C["pertinho"], 0.45)
+    P(scribble(0.6, r), C["pertinho"] + 0.15, 0.3); P(pop(r, 1700), C["pertinho"] + 0.75, 0.35)
+    # the bill: the paper pops up, the page lands, the stamp
+    P(pop(r, 900), C["projeto3"], 0.45); P(page_flip(r), ST["proibido"] + 0.05, 0.7); P(scribble(0.5, r), ST["proibido"] + 0.3, 0.3)
+    P(stamp_thunk(r), C["proibido3"], 0.85)
+    # the paper; the shock
+    P(page_flip(r), C["jornal"], 0.6); P(gasp(r, 2), C["isso"], 0.45)
+    # the health poster, the heart, the exercise
+    P(pop(r, 1100), C["instrucao"], 0.45); P(pop(r, 1500), C["saude"], 0.4)
+    P(pop(r, 1300), C["falecer"], 0.45); P(gulp(r), C["falecer"] + 0.2, 0.4)
+    # the catch: the magnifier
+    P(pop(r, 1500), C["detalhe"], 0.4)
+    # LOTADO: the stamp; no room: the hanging board creaks
+    P(stamp_thunk(r), C["lotado"], 0.85); P(G.creak(0.6, r), C["cabia"], 0.3); P(pop(r, 800), C["cabia"], 0.35)
+    # a new one? the title; NÃO PODE: the stamp
+    P(pop(r, 1100), C["novo8"] - 0.25, 0.45); P(stamp_thunk(r), C["podia"], 0.8)
+    # the water map: the page, water bubbles under the flood, the arrow runs
+    P(page_flip(r), ST["manancial"] + 0.05, 0.7); P(G.bubbles(1.2, r, 14), C["manancial"] - 0.6, 0.25)
+    P(G.water_bed(ST["regras"] - C["agua"], r, close=0.6), C["agua"], 0.22)
+    # the rule: the page, the red circle (pen), the padlock
+    P(page_flip(r), ST["regras"] + 0.05, 0.7); P(scribble(0.6, r), C["novo10"], 0.4); P(clack(r), C["travavam"], 0.6)
+    # the idea: the bulb; better nobody dies: the stamp
+    P(ting(r, [86, 91], 0.45), C["enterrar"] + 0.2, 0.4); P(stamp_thunk(r), C["morrer11"] - 0.2, 0.85)
+    # seriously? the question mark; NÃO!: the stamp and the gavel
+    P(pop(r, 1600), C["serio"], 0.4); P(stamp_thunk(r), C["nao13"], 0.7); P(gavel(r), C["nao13"] + 0.15, 0.4)
+    # the protest: the stamp, a crowd reacts
+    P(stamp_thunk(r), C["protesto"], 0.85); P(cheer(1.4, r, people=14), C["atencao"], 0.3)
+    # round the world: papers spin in, the globe
+    P(G.whoosh(0.3, r, peak=0.15), C["chamou"], 0.35, -0.3); P(G.whoosh(0.3, r, peak=0.15), C["historia"], 0.35, 0.3); P(pop(r, 1000), C["mundo"], 0.45)
+    # never became law: the stamp
+    P(stamp_thunk(r), C["lei15"], 0.85)
+    # two years later: the title, coins, the money sack, the title
+    P(pop(r, 1100), C["dois"], 0.45); P(coins(r), C["dinheiro"] + 0.05, 0.45); P(pop(r, 900), C["dinheiro"], 0.4); P(pop(r, 1100), C["novo16"], 0.45)
+    # the message: the grey stamp, the envelope, the check
+    P(pop(r, 1000), C["morte"], 0.4); P(G.whoosh(0.3, r, peak=0.15), C["recado"] - 0.1, 0.35); P(pop(r, 900), C["recado"], 0.4)
+    P(ting(r, [84, 91], 0.4), C["chegou"], 0.4)
+    # the question: the bubble, the comment pop
+    P(pop(r, 1500), C["voce"] + 0.1, 0.4); P(pop(r, 900), C["comenta"] - 0.25, 0.45)
+    return fades(s[:, :N], 0.002, 0.2)
+
+
+if __name__ == "__main__":
+    import sys
+    if "sfx" not in sys.argv[1:]:
+        mus = build_music()
+        write_wav(W("music.wav"), norm(mus) * 0.9)
+        print("music done")
+    sfx = build_sfx()
+    write_wav(W("sfx.wav"), norm(sfx) * 0.9)
+    print(f"stems: {N} samples = {DUR:.3f} s")
