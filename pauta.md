@@ -80,8 +80,13 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
    - Janela: 18/12 a 25/12.
    - Gancho: "Espera. A Primeira Guerra PAROU pra um jogo de futebol."
    - Virada: os comandantes proibiram e nunca mais se repetiu.
-8. **pele-parou-a-guerra**: o Pelé parou uma guerra na Nigéria em 1969? Mito ou verdade. `checar`
+8. **pele-parou-a-guerra**: o Pelé parou uma guerra na Nigéria em 1969? Mito ou verdade. `checado` · `feito: 2026-12-02`
    - Gancho: "Espera. Dizem que o Pelé PAROU uma guerra."
+   - 02/12: feito (IG e TikTok 18:00), no formato mito vs fato. Conferido em Africa Is a Country, Global Voices, Goal, Africanews e
+     Diário do Nordeste: 26/01/1969 em Lagos, 2 a 2 com dois gols do Pelé; jornais nigerianos de 1969 sem menção a trégua; a
+     autobiografia de 1977 não cita; no livro de 2007 ele diz não ter certeza de que é totalmente verdade. A fuga do Pelé no golpe de
+     1976 (disfarçado de piloto) ficou de fora: só uma fonte. Cenário novo: `frente` (sacos de areia, savana, bandeiras da Nigéria e
+     de Biafra) em `references/pele-parou-a-guerra/world.js`; o estádio é o de "149 a 0" com placas verde e branco.
 9. **ilha-das-cobras**: a Ilha da Queimada Grande, onde é proibido desembarcar. `checar`
    - Gancho: "Espera. Tem uma ilha no Brasil onde é PROIBIDO pisar." Virada: a "uma cobra por metro quadrado" é
      exagero (mito vs fato).

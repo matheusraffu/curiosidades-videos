@@ -2,6 +2,18 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
+`references/furto-banco-central/` (02/12: world.js with `rua`, a Fortaleza street with the pink grass shop (`shopMode("aluga"|"loja")`),
+the bank with its plaque and flag pole, palms, and a road in the hills to the west with a car carrier and a police car (`siren(t)`);
+`sub`, underground: the shop's back room with the hole and ladder (x -24), a 75 m plank tunnel with a bulb string (`lightUp(n)`), a duct
+and a fan (`spin(t)`) (x 0), and a steel vault with a round door that opens (`vault({lights, hole, full, door})`), shelves and pallets
+of R$ 50 bricks and a hole in the floor (x 24); `bc_ext.js`: the cross-section with the tunnel growing, an R$ 50 note, the counter,
+3,5 t, calendar pages, the paper, jail bars, a thought cloud, a brick) and `references/pele-parou-a-guerra/` (02/12: the proibido-morrer
+world plus `frente`, a savanna front line with sandbag walls, trenches, tents and two flag poles; the 149-a-0 stadium re-dressed in
+green and white; `pl_ext.js`: the map of Nigeria with Biafra, the Nigerian and Biafran flags, the Lagos paper, the 1977 book, a quote
+card, a white flag, a crown, foreign papers). Big close-ups: skip the `swaps` squash on a character that fills the frame (its peak
+frame reads as a single-frame glitch in flicker.py). Thin world objects (a flag pole) behind a character get their ink drawn over him:
+keep them clear of the characters.
+Before those:
 `references/proibido-morrer/` (01/12: the `cidade` set, a small Brazilian town built from `K.house` rows, a church, a square with
 benches and a flower bed, the municipal cemetery with packed graves, a drawer wall and the gate sign, a fenced empty field and a
 reservoir; `interior` with the PREFEITO / CÂMARA MUNICIPAL plates; `pm_ext.js`: the bill, the town paper, the health poster,
