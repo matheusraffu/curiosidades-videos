@@ -14,3 +14,4 @@
 | 2026-11-30 | A Índia e a Copa de 1950: o mito de que desistiu por causa de chuteira (a FIFA nem exigia; o motivo foi viagem, tempo e a Olimpíada) | india-descalca |
 | 2026-12-01 | Biritiba Mirim (2005): o prefeito mandou à Câmara um projeto "proibindo morrer" porque o cemitério lotou e a regra de manancial travava outro; era protesto, e em 2007 saiu verba para um cemitério novo | proibido-morrer |
 | 2026-12-01 | A guerra da lagosta (1961-1963): Brasil x França discutindo se a lagosta anda ou nada; navio de guerra francês, Marinha mobilizada em pleno Carnaval, nenhum tiro, acordo em 1964 | guerra-da-lagosta |
+| 2026-12-02 | O furto ao Banco Central de Fortaleza (2005): loja de grama sintética de fachada, túnel de quase 80 m, R$ 164 milhões em notas de 50, descoberto na segunda; a polícia achou dinheiro escondido em carros numa cegonha em Minas; a maior parte nunca apareceu | furto-banco-central |

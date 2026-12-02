@@ -57,12 +57,17 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
    - 01/12: feito, sem a frase do De Gaulle (nenhuma fonte lida confirmou). O canguru foi do comandante (depois almirante) Paulo de
      Castro Moreira da Silva (Gazeta do Povo, Revista Marítima); o Carnaval está na Wikipedia e na Revista Marítima Brasileira.
    - Fontes: https://en.wikipedia.org/wiki/Lobster_War · https://repositorio.unb.br/bitstream/10482/5242/1/ARTIGO_GuerraLagostaOutrasGuerras.pdf
-5. **furto-banco-central**: o túnel até o cofre do Banco Central em Fortaleza (agosto de 2005). `checar` (túnel e fachada)
+5. **furto-banco-central**: o túnel até o cofre do Banco Central em Fortaleza (agosto de 2005). `checado` · `feito: 2026-12-02`
    - Gancho: "Espera. Eles cavaram um TÚNEL até o cofre do Banco Central."
    - Virada: a fachada era uma empresa de grama sintética; levaram cerca de R$ 160 milhões; só R$ 32 milhões voltaram.
    - Cuidado: envolvidos vivos → quadrilha genérica, sem nomes nem rostos reais.
    - Fontes: https://en.wikipedia.org/wiki/Banco_Central_burglary_at_Fortaleza
      · https://diariodonordeste.verdesmares.com.br/seguranca/furto-ao-banco-central-em-fortaleza-o-crime-que-entrou-para-a-historia-completa-20-anos-relembre-1.3677472
+   - 02/12: feito (IG e TikTok 10:00). Conferido em Agência Brasil (2005), Diário do Nordeste (2025) e O Povo (2020): túnel de
+     78 a 80 m, três meses cavando, R$ 164 milhões em notas de 50 (3,5 t), descoberto na segunda, alarme/sensores sem funcionar,
+     cegonha com carros e dinheiro em Minas 4 dias depois. O valor recuperado varia por fonte (15% a 36%): o roteiro só diz "a maior
+     parte nunca apareceu". Cenários novos em `references/furto-banco-central/world.js` (rua de Fortaleza com a loja e o banco,
+     estrada com a cegonha; o sub-solo: quarto com o buraco, o túnel, o cofre).
 6. **jingle-bells-no-espaco**: a primeira música tocada no espaço foi Jingle Bells (Gemini 6, dezembro de 1965).
    `checado` (o aviso de "objeto em órbita polar" e a música; a piada do Papai Noel, confirme na 2ª fonte)
    - Janela: 12/12 a 20/12.
