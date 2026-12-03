@@ -2,6 +2,10 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
+`references/polvo-paul/` (03/12: the guerra-da-lagosta world as is: `fundo` as the aquarium tank, `estadio` for the stands and the final,
+`mesa` for the coin and the grid; `pul_ext.js`: the octopus `fxPolvo` (moods, waving arms, `raise` lifts one arm, `flip`, `crown`), the clear
+box `fxCaixa` with a mussel and a flag sticker (lid opens), waving flags `fxBandeira` (DE, ES, RS, NL, AU, GH, EN, AR, UY), a frying pan,
+a sushi roll, a coin (CARA/COROA, spin), the 256 grid with one golden winner, the betting slip) and
 `references/ilha-das-cobras/` (03/12: the guerra-da-lagosta world plus `ilha`, Queimada Grande seen from the sea (forest dome, cliffs, the
 lighthouse and the keeper's house on top, `S.night(on, t)` lights the lamp and turns the beam), and `mato`, on the island: the forest floor
 (x 0, a fallen log `LOG` and a low branch `BRANCH`), a clearing (x 16), the landing (x -40: a smooth rock slab `LAND`, the PROIBIDO

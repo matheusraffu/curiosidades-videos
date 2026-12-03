@@ -97,7 +97,11 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      (`ilha`: a ilha vista do mar com farol; `mato`: o chão da mata, a clareira, o desembarque com placa e barco, o farol à noite).
 10. **ano-de-445-dias**: o ano de 46 a.C. teve 445 dias. `checar` · Janela: 26/12 a 31/12.
 11. **dez-dias-sumiram**: em 1582, 10 dias sumiram do calendário (Portugal, e o Brasil junto). `checar` · Janela: 26/12 a 02/01.
-12. **polvo-paul**: o polvo que acertou os jogos da Copa de 2010. `checar`
+12. **polvo-paul**: o polvo que acertou os jogos da Copa de 2010. `checado` · `feito: 2026-12-03`
+   - 03/12: feito (IG e TikTok 18:00). Conferido em Wikipedia, RNZ, Irish Times, ABC News e TIME: Sea Life de Oberhausen, duas caixas com
+     mexilhão e bandeira, 8 de 8 em 2010 (os 7 da Alemanha, incluindo a derrota pra Sérvia e a semi contra a Espanha, e a final), torcedores
+     falando em fritar/sushi, o primeiro-ministro da Espanha ofereceu proteção (sem nome nem rosto no vídeo), 1 chance em 256 (ABC). Ficaram de
+     fora o 4 de 6 da Euro 2008 (só a Wikipedia) e onde ele nasceu (fontes divergem). Cartões novos em `references/polvo-paul/pul_ext.js`.
 13. **pais-que-nao-existia**: Poyais, o golpista que vendeu terras num país inventado (1822). `checar`
 14. **guerra-dos-emus**: o exército da Austrália perdeu uma "guerra" para emus (1932). `checar`
 15. **praga-da-danca**: em 1518, uma cidade não conseguia parar de dançar. `checar`
