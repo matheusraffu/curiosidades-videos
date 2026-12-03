@@ -2,6 +2,14 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
+`references/ilha-das-cobras/` (03/12: the guerra-da-lagosta world plus `ilha`, Queimada Grande seen from the sea (forest dome, cliffs, the
+lighthouse and the keeper's house on top, `S.night(on, t)` lights the lamp and turns the beam), and `mato`, on the island: the forest floor
+(x 0, a fallen log `LOG` and a low branch `BRANCH`), a clearing (x 16), the landing (x -40: a smooth rock slab `LAND`, the PROIBIDO
+DESEMBARCAR sign, the boat posed with `S.pose()`) and the lighthouse with the keeper's house (x 40, the window glows at night);
+`ilh_ext.js`: the golden lancehead `fxJararaca` (coil / up / low, moods, tongue; story.js `cobra()` stands it on the ground and pops it
+up with `appear`), a bird, a mouse with a red X, the sign, the São Paulo coast map, the viral-post phone, the square-metre tile, dollars,
+a VOCÊ arrow). Low-poly `K.rock` reads as broken glass in close shots: use smooth boulders there. Shots with a stamp low in the frame
+get their captions at the top (y 330).
 `references/furto-banco-central/` (02/12: world.js with `rua`, a Fortaleza street with the pink grass shop (`shopMode("aluga"|"loja")`),
 the bank with its plaque and flag pole, palms, and a road in the hills to the west with a car carrier and a police car (`siren(t)`);
 `sub`, underground: the shop's back room with the hole and ladder (x -24), a 75 m plank tunnel with a bulb string (`lightUp(n)`), a duct

@@ -87,9 +87,14 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      autobiografia de 1977 não cita; no livro de 2007 ele diz não ter certeza de que é totalmente verdade. A fuga do Pelé no golpe de
      1976 (disfarçado de piloto) ficou de fora: só uma fonte. Cenário novo: `frente` (sacos de areia, savana, bandeiras da Nigéria e
      de Biafra) em `references/pele-parou-a-guerra/world.js`; o estádio é o de "149 a 0" com placas verde e branco.
-9. **ilha-das-cobras**: a Ilha da Queimada Grande, onde é proibido desembarcar. `checar`
+9. **ilha-das-cobras**: a Ilha da Queimada Grande, onde é proibido desembarcar. `checado` · `feito: 2026-12-03`
    - Gancho: "Espera. Tem uma ilha no Brasil onde é PROIBIDO pisar." Virada: a "uma cobra por metro quadrado" é
      exagero (mito vs fato).
+   - 03/12: feito (IG e TikTok 10:00). Conferido em FAPESP, Nat Geo Brasil, Discover Wildlife, Skeptoid e NRDC: 43 ha, ~33 km de
+     Itanhaém, só existe lá, sem ratos (come aves), 1 por m² daria 430 mil contra 2 a 4 mil estimadas (2008), a lenda do faroleiro
+     sem registro, a proibição protege a espécie (criticamente ameaçada, tráfico, falsos pesquisadores, até US$ 30 mil). Ficaram de
+     fora o veneno "5x mais forte" (FAPESP contesta) e a origem do nome. Cenários novos em `references/ilha-das-cobras/world.js`
+     (`ilha`: a ilha vista do mar com farol; `mato`: o chão da mata, a clareira, o desembarque com placa e barco, o farol à noite).
 10. **ano-de-445-dias**: o ano de 46 a.C. teve 445 dias. `checar` · Janela: 26/12 a 31/12.
 11. **dez-dias-sumiram**: em 1582, 10 dias sumiram do calendário (Portugal, e o Brasil junto). `checar` · Janela: 26/12 a 02/01.
 12. **polvo-paul**: o polvo que acertou os jogos da Copa de 2010. `checar`
