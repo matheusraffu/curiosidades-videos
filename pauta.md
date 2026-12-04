@@ -102,7 +102,13 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      mexilhão e bandeira, 8 de 8 em 2010 (os 7 da Alemanha, incluindo a derrota pra Sérvia e a semi contra a Espanha, e a final), torcedores
      falando em fritar/sushi, o primeiro-ministro da Espanha ofereceu proteção (sem nome nem rosto no vídeo), 1 chance em 256 (ABC). Ficaram de
      fora o 4 de 6 da Euro 2008 (só a Wikipedia) e onde ele nasceu (fontes divergem). Cartões novos em `references/polvo-paul/pul_ext.js`.
-13. **pais-que-nao-existia**: Poyais, o golpista que vendeu terras num país inventado (1822). `checar`
+13. **pais-que-nao-existia**: Poyais, o golpista que vendeu terras num país inventado (1822). `checado` · `feito: 2026-12-04`
+   - 04/12: feito (IG e TikTok 10:00). Conferido em Wikipedia, Britannica e History.com: "Cazique"/príncipe de Poyais em Londres
+     (1821), capital com ópera e rios com ouro, guia de viagem, £200 mil na bolsa, dólares de Poyais impressos na Escócia, uns 250
+     colonos, só mato, mais da metade morreu (malária, febre amarela), absolvido na França, morreu na Venezuela com pensão militar.
+     Ficaram de fora o sapateiro da "princesa" e os navios barrados (só Wikipedia). Cenários: o mundo da ilha das cobras com o
+     escritório de Poyais (placa e quadro da cidade dos sonhos), um veleiro de 2 mastros no `mar` e no `mato`; cartões em
+     `references/pais-que-nao-existia/poy_ext.js`.
 14. **guerra-dos-emus**: o exército da Austrália perdeu uma "guerra" para emus (1932). `checar`
 15. **praga-da-danca**: em 1518, uma cidade não conseguia parar de dançar. `checar`
 

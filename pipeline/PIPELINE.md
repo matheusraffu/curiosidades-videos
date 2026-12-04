@@ -2,6 +2,12 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
+`references/pais-que-nao-existia/` (04/12: the ilha-das-cobras world with the office x 0 dressed as POYAIS (nameplate, the painting is
+`fxCidade`: domed cathedral, opera house, palms, a river of gold) and the room x 24 as ESCRITÓRIO DE POYAIS; `veleiro()`, a two-masted
+1820s sailing ship as `S.ship` in `mar` and `mato` (posed with `S.pose()`; square sails face the bow, so shoot it 3/4 front or back,
+never broadside); the PROIBIDO sign is gone from `mato`; `poy_ext.js`: `fxMapaPoyais` (Caribbean, pin, route, red X), `fxCidade`
+(o.x crosses it out), `fxGuia`, `fxTitulo` (£200.000 bond), `fxNotaPoyais`, `fxTerra`, `fxMosquito`, `fxFlagVE`, `fxMapaEuropa`
+(London -> Paris) and `fxFaixa`, a ribbon whose word is sized to fit (fxRibbon cuts words longer than ~7 letters)).
 `references/polvo-paul/` (03/12: the guerra-da-lagosta world as is: `fundo` as the aquarium tank, `estadio` for the stands and the final,
 `mesa` for the coin and the grid; `pul_ext.js`: the octopus `fxPolvo` (moods, waving arms, `raise` lifts one arm, `flip`, `crown`), the clear
 box `fxCaixa` with a mussel and a flag sticker (lid opens), waving flags `fxBandeira` (DE, ES, RS, NL, AU, GH, EN, AR, UY), a frying pan,
