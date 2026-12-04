@@ -109,7 +109,14 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      Ficaram de fora o sapateiro da "princesa" e os navios barrados (só Wikipedia). Cenários: o mundo da ilha das cobras com o
      escritório de Poyais (placa e quadro da cidade dos sonhos), um veleiro de 2 mastros no `mar` e no `mato`; cartões em
      `references/pais-que-nao-existia/poy_ext.js`.
-14. **guerra-dos-emus**: o exército da Austrália perdeu uma "guerra" para emus (1932). `checar`
+14. **guerra-dos-emus**: o exército da Austrália perdeu uma "guerra" para emus (1932). `checado` · `feito: 2026-12-04`
+   - 04/12: feito (IG 13:00, TikTok 18:00). Conferido em Wikipedia, Britannica, Australian Geographic e History Hit: ex-soldados da
+     1ª Guerra no trigo, uns 20 mil emus, cercas abertas e coelhos, um major + dois soldados + duas Lewis + 10 mil balas, 2/11/1932,
+     grupinhos, a metralhadora travou com uns mil emus, o caminhão não alcançava, recuo em 8/11 e volta em 13/11, 10 balas por emu,
+     "invulnerabilidade de tanques", medalhas para os emus no parlamento. Ficaram de fora os pedidos negados de 1934/1943/1948 e os
+     zulus (só Wikipedia) e o "ministro da guerra dos emus" (só AG). Cenários: o mundo do Pelé com a `fazenda` nova (trigo, cerca
+     com o vão que cai, casa, caixa d'água, cata-vento, caminhão do exército) e o `frente` virado descampado australiano (eucaliptos,
+     açude); cartões em `references/guerra-dos-emus/emu_ext.js`.
 15. **praga-da-danca**: em 1518, uma cidade não conseguia parar de dançar. `checar`
 
 ## Fontes da pesquisa de tendências

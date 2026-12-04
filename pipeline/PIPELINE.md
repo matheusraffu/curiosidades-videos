@@ -2,6 +2,13 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
+`references/guerra-dos-emus/` (04/12: the pele-parou-a-guerra world (interior plates GOVERNO and PARLAMENTO) plus `fazenda`, a wheat farm
+in Western Australia: rows of wheat as alpha cards (z -5.6 to -29), the fence at `FENCE_Z` with a gap at `GAP` that `S.broken(on)` knocks
+down, the farmhouse, water tank and windmill to the west, eucalyptus (`euc()`), and the 1930s army truck `S.truck` that `S.drive(x, z, ry, t,
+dist, bump)` poses and rolls; `frente` lost its baobabs, palms and flag poles and gained eucalyptus and the dam `DAM`; `emu_ext.js`: `fxEmu`
+(stand / run / peck, moods, medal, speed lines; story.js `emu()` stands it on the ground), `fxMetralhadora` (Lewis gun, o.fire, o.jam smoke),
+`fxMapaAU`, `fxTanque`, `fxCoelho`. Billboard soldiers can't aim away from the camera: put the gun card on the sandbags pointing sideways
+and the targets on that side).
 `references/pais-que-nao-existia/` (04/12: the ilha-das-cobras world with the office x 0 dressed as POYAIS (nameplate, the painting is
 `fxCidade`: domed cathedral, opera house, palms, a river of gold) and the room x 24 as ESCRITÓRIO DE POYAIS; `veleiro()`, a two-masted
 1820s sailing ship as `S.ship` in `mar` and `mato` (posed with `S.pose()`; square sails face the bow, so shoot it 3/4 front or back,
