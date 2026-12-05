@@ -117,7 +117,13 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      zulus (só Wikipedia) e o "ministro da guerra dos emus" (só AG). Cenários: o mundo do Pelé com a `fazenda` nova (trigo, cerca
      com o vão que cai, casa, caixa d'água, cata-vento, caminhão do exército) e o `frente` virado descampado australiano (eucaliptos,
      açude); cartões em `references/guerra-dos-emus/emu_ext.js`.
-15. **praga-da-danca**: em 1518, uma cidade não conseguia parar de dançar. `checar`
+15. **praga-da-danca**: em 1518, uma cidade não conseguia parar de dançar. `checado` · `feito: 2026-12-05`
+   - 05/12: feito (IG e TikTok 10:00). Conferido em History.com, National Geographic, Public Domain Review, Medievalists (resumo do
+     artigo de John Waller) e Popular Science: 14/07/1518, Frau Troffea dançou dias (desmaiava e voltava), mais de 30 em uma semana,
+     uns 400 em um mês, "sangue quente", salões/mercado liberados + palco + músicos pagos, mortes relatadas (número incerto), proibição
+     de música e dança, santuário de São Vito na montanha, fim em setembro, ergot ou histeria coletiva. Ficaram de fora os sapatos
+     vermelhos (só a PDR) e as "15 mortes por dia". Cenários: a cidade dos emus virou cidade medieval (enxaimel, catedral, palco que
+     sobe) e o set novo `santuario` (morro com capela); cartões em `references/praga-da-danca/dan_ext.js`.
 
 ## Fontes da pesquisa de tendências
 - https://olhardigital.com.br/2026/11/20/internet-e-redes-sociais/tiktok-revela-os-assuntos-que-mais-cresceram-entre-jovens-em-2026

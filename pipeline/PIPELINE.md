@@ -2,6 +2,14 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
+`references/praga-da-danca/` (05/12: the emus world with `cidade` re-dressed as a medieval town: `K.house({ timber: true })`, taller houses,
+steep roofs, no streetlights, the cathedral's pink tower and spire (x 6, z -34) and a wooden stage in the square that rises with
+`S.stage(k)` (0 = gone; `reset()` hides it); interior plates CONSELHO / SALÃO DA GUILDA; a new set `santuario` (a green hill, a dirt path
+`PATH(k)` with the ground height `hillY(x, z)`, a chapel on top). story.js: `dance()` (bounce, rock, arm-pose swaps, march legs; dresses just
+bounce), `fallen()` (a character tipped over with `roll`, stars at x - 1.45), `crowd()` (n dancers over a box); a window POV card that
+covers the frame (`fxJanela`, needs `still: true` on the shot). Big face close-ups with swaps need `still: true` on the person or
+flicker.py flags the squash peak. `dan_ext.js`: fxPao (o.mold, o.x), fxJanela, fxSemMusica, fxReceita, fxDecreto, fxFlauta, fxMoedas,
+fxSol, fxCerebro; audio.py: `jig()`, a 6/8 medieval jig (fife, tabor, lute drone)).
 `references/guerra-dos-emus/` (04/12: the pele-parou-a-guerra world (interior plates GOVERNO and PARLAMENTO) plus `fazenda`, a wheat farm
 in Western Australia: rows of wheat as alpha cards (z -5.6 to -29), the fence at `FENCE_Z` with a gap at `GAP` that `S.broken(on)` knocks
 down, the farmhouse, water tank and windmill to the west, eucalyptus (`euc()`), and the 1930s army truck `S.truck` that `S.drive(x, z, ry, t,
