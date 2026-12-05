@@ -124,6 +124,14 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      de música e dança, santuário de São Vito na montanha, fim em setembro, ergot ou histeria coletiva. Ficaram de fora os sapatos
      vermelhos (só a PDR) e as "15 mortes por dia". Cenários: a cidade dos emus virou cidade medieval (enxaimel, catedral, palco que
      sobe) e o set novo `santuario` (morro com capela); cartões em `references/praga-da-danca/dan_ext.js`.
+16. **duas-bolas**: a primeira final de Copa (1930) teve duas bolas? Mito vs fato. `checado` · `feito: 2026-12-05`
+   - 05/12: escolhido pela rotina (a pauta não tinha outro item livre para 05/12; futebol rende mais no canal). Feito (IG e TikTok 18:00).
+     Conferido em FIFA (dois textos), National Football Museum (Google Arts & Culture), Wikipedia (John Langenus) e When Saturday Comes
+     (2018): uma bola por tempo na versão oficial, cara ou coroa, 2 a 1 no intervalo, 4 a 2, o juiz belga escoltado até o navio, nenhuma fonte
+     da época cita as duas bolas, o juiz escreveu que a bola foi escolhida no cara ou coroa, fotos parecem mostrar a bola argentina o jogo
+     todo, a bola argentina no museu de Manchester. Ficaram de fora o seguro de vida do juiz, a revista de armas e as pedras no consulado
+     (não confirmados). Cenários: o estádio dos emus em celeste e branco (bolas de couro, torre branca, sem refletores), o vestiário, o
+     arquivo, o museu com a vitrine; cartões em `references/duas-bolas/bol_ext.js`.
 
 ## Fontes da pesquisa de tendências
 - https://olhardigital.com.br/2026/11/20/internet-e-redes-sociais/tiktok-revela-os-assuntos-que-mais-cresceram-entre-jovens-em-2026

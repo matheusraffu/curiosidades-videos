@@ -2,6 +2,11 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
+`references/duas-bolas/` (05/12: the emus world with `estadio` as a 1930 stadium: sky blue and white boards, brown leather balls
+(`ballTex(true)`, `S.ball` and `S.ball2`), a tall white tower behind the north-west corner, no floodlights; the interior plates ARQUIVO and
+MUSEU DO FUTEBOL, and room x 24 as a museum (`museumMode(on)`: a pedestal with a glass case and the ball; `reset()` turns it on); the
+scoreboard via `fxScore` (URU × ARG); football kits with `stripe` for Argentina; a side tracking camera for a run down the street. `bol_ext.js`:
+fxBola (o.kind "AR"/"UY", o.tag), fxLivroOficial, fxMapaRio, fxDivisao, fxJornal30, fxMemorias, fxFoto30, fxNavio, fxFlagBE.)
 `references/praga-da-danca/` (05/12: the emus world with `cidade` re-dressed as a medieval town: `K.house({ timber: true })`, taller houses,
 steep roofs, no streetlights, the cathedral's pink tower and spire (x 6, z -34) and a wooden stage in the square that rises with
 `S.stage(k)` (0 = gone; `reset()` hides it); interior plates CONSELHO / SALÃO DA GUILDA; a new set `santuario` (a green hill, a dirt path
