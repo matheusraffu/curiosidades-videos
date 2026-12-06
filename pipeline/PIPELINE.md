@@ -2,6 +2,12 @@
 
 Everything runs in the cloud workspace. Paths below are relative to a working copy of `pipeline/`
 (`cp -r pipeline /home/claude/shorts/<slug>` and `cd` there). Start from the newest references, which use the current rules:
+`references/vira-lata-da-copa/` (06/12: the duas-bolas world with `estadio` re-dressed for Chile 1962: red, white and blue boards, red
+corner flags, no tower; the `interior` locker room for the shirts and the raffle, `cidade` for the house. `vlc_ext.js`: the black stray from
+the front (`fxVira`, sitting: moods sly/smug/happy/innocent/shock, o.t wags, o.tilt, o.tag hangs a collar tag) and running (`fxCao`, o.ph,
+o.flip), the pee stream `fxXixi` (k), the wet stain `fxMancha`, stink lines with flies `fxFedor`, `fxFlagCL`, the raffle hat `fxChapeu` and
+ticket `fxBilhete`. A dog held against a chest = the front card at y 0.95 in front of a person with arms "cross"; "on all fours" = the
+person sunk into the ground (y -0.66) seen from a low camera; the slow ffmpeg preset for the social copy takes ~6 min while renders run.)
 `references/duas-bolas/` (05/12: the emus world with `estadio` as a 1930 stadium: sky blue and white boards, brown leather balls
 (`ballTex(true)`, `S.ball` and `S.ball2`), a tall white tower behind the north-west corner, no floodlights; the interior plates ARQUIVO and
 MUSEU DO FUTEBOL, and room x 24 as a museum (`museumMode(on)`: a pedestal with a glass case and the ball; `reset()` turns it on); the

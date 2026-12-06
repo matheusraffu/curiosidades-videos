@@ -132,6 +132,15 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      todo, a bola argentina no museu de Manchester. Ficaram de fora o seguro de vida do juiz, a revista de armas e as pedras no consulado
      (não confirmados). Cenários: o estádio dos emus em celeste e branco (bolas de couro, torre branca, sem refletores), o vestiário, o
      arquivo, o museu com a vitrine; cartões em `references/duas-bolas/bol_ext.js`.
+17. **vira-lata-da-copa**: o cachorro que invadiu Brasil x Inglaterra na Copa de 1962. `checado` · `feito: 2026-12-06`
+   - 06/12: escolhido pela rotina (a pauta não tinha item livre para 06/12; futebol + Brasil + bicho rendem mais no canal). Feito (IG e
+     TikTok 10:00). Conferido em FIFA, englandstats, Liverpool Echo (via inkl) e Balls.ie: 10/06/1962, quartas em Viña del Mar, 3 a 1
+     (Garrincha 2, Vavá), cachorro preto, o juiz parou o jogo, Springett e Garrincha não pegaram, Greaves de quatro, xixi na camisa, "só
+     tinha uma camisa", "pelo menos os zagueiros do Brasil ficaram longe", sorteio entre os jogadores, o Garrincha ganhou e o chamou de
+     Bi (bicampeonato). Ficaram de fora o minuto da invasão (as fontes variam) e a revista O Cruzeiro (só a FIFA detalha). Cenários: o
+     estádio das duas bolas virou o de 1962 (placas vermelho, branco e azul, sem torre), o vestiário e a casa; cartões em
+     `references/vira-lata-da-copa/vlc_ext.js` (o vira-lata de frente e correndo, o xixi, a mancha, o fedor, a bandeira do Chile, o
+     chapéu do sorteio, o bilhete).
 
 ## Fontes da pesquisa de tendências
 - https://olhardigital.com.br/2026/11/20/internet-e-redes-sociais/tiktok-revela-os-assuntos-que-mais-cresceram-entre-jovens-em-2026
