@@ -33,6 +33,13 @@ Em cada passo abaixo, registre a etapa no Estúdio (seção "Estúdio ao vivo", 
    `getScheduledPosts` e `getBestTimeToPostByNetwork` para instagram e tiktok. Em cada rede, os horários do dia são as duas
    horas de maior volume, com pelo menos 3 h entre elas. No máximo 2 posts por dia em cada rede, contando os já
    agendados ou publicados nesse dia. Vídeos a fazer = horários que sobram (no máximo 2). Nenhum → pare.
+   **Cota do Metricool** (plano grátis: só 20 posts *publicados* por mês, cada rede conta 1, zera no dia 1º). Chame também
+   `getScheduledPosts` do dia 1º do mês até agora (ele traz os publicados, os pendentes e os com erro). Se um post deste
+   mês deu ERROR com "You have reached your Metricool account limit" e nenhum post saiu (PUBLISHED) depois dele, a cota
+   acabou: não produza nem agende nada (ia falhar e gastar uso à toa); registre `horarios` e `erro` no Estúdio, mande um
+   aviso curto e pare. Volta sozinho no dia 1º do mês seguinte, ou antes se um post voltar a sair (sinal de plano pago).
+   **Fila:** vídeos prontos que nunca foram ao ar (seção "Fila" da `pauta.md`, arquivos no ramo `fila`) ocupam os horários
+   antes de qualquer vídeo novo: agende direto, sem produzir (as regras de duplicidade estão na própria seção).
 2. **Orçamento.** Nunca estoure o limite de uso: reaproveite cenários, personagens e cartões das referências; 25 a 35
    planos por filme; só renderize de novo os planos que mudaram; se estiver ficando longo, termine e publique 1 vídeo
    bem feito e explique.
@@ -111,4 +118,7 @@ Informal e em minúsculas, como uma pessoa escreveria: o gancho, uma linha de co
 ## Quando faltar algo
 - `add_repo` recusou ou não tem acesso de push → avise; sem o repositório nada é publicado.
 - Metricool recusou o link da mídia → avise com o texto do erro; não tente outros serviços com os arquivos dele.
+- Post em ERROR com "You have reached your Metricool account limit" → é a cota do plano grátis (passo 1). Em dezembro/2026 os 20
+  posts saíram de 01 a 05/12 e os do vira-lata (06/12) falharam. O vídeo que não saiu vai para a Fila da `pauta.md` (e o
+  arquivo para o ramo `fila`); não reenvie nem apague os posts com erro no Metricool.
 - A narração falhou → leia `narration/ERRORS.txt`, avise e pare esse vídeo.

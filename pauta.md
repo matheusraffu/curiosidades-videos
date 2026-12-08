@@ -141,6 +141,29 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      estádio das duas bolas virou o de 1962 (placas vermelho, branco e azul, sem torre), o vestiário e a casa; cartões em
      `references/vira-lata-da-copa/vlc_ext.js` (o vira-lata de frente e correndo, o xixi, a mancha, o fedor, a bandeira do Chile, o
      chapéu do sorteio, o bilhete).
+   - 08/12: **não foi ao ar.** Os dois posts de 06/12 às 10:00 deram ERROR no Metricool ("You have reached your Metricool account
+     limit"): o plano grátis só publica 20 posts por mês e os 20 de dezembro saíram de 01 a 05/12. O vídeo está na Fila (abaixo).
+18. **cacareco**: a rinoceronte que foi a mais votada de São Paulo (eleição de vereador de 1959). `checado` · `feito: 2026-12-06`
+   (vídeo) · agendado para 08/12 às 18:00 (IG e TikTok)
+   - 06/12: escolhido pela rotina junto com o vira-lata (pauta sem item livre). Roteiro, narração (65,1 s) e vídeo prontos, mas a rodada
+     acabou antes de agendar. Os arquivos de cena (world.js, story.js, cartões) não foram salvos em `references/`; só o vídeo final, no
+     ramo `fila`.
+   - 08/12: fatos reconferidos em Wikipedia, hoaxes.org e Catraca Livre: eleição de 1959, rinoceronte fêmea nascida no zoológico do Rio
+     e levada para a inauguração do zoo de SP, ideia do jornalista Itaboraí Martins (o hoaxes.org fala em estudantes), cerca de 100 mil
+     votos, mais que qualquer candidato, votos anulados, "voto Cacareco", inspirou o Partido Rinoceronte do Canadá. Agendada sem
+     produzir nada (a cota do Metricool já tinha acabado; só sai se o plano for pago até as 18:00).
+
+## Fila: vídeos prontos que ainda não foram ao ar
+Vídeos finalizados (legendados, QA ok) que o Metricool não publicou. Ficam no ramo `fila`
+(`https://raw.githubusercontent.com/matheusraffu/curiosidades-videos/fila/<arquivo>`), com os textos em `posts/<slug>.md`.
+Na primeira rodada que tiver cota, eles ocupam os horários antes de qualquer vídeo novo (custam quase nada). Antes de agendar um
+deles, procure no `getScheduledPosts` (da data original até hoje) um post com o mesmo texto: se algum estiver PENDING ou PUBLISHED,
+o Matheus já reenviou pelo Metricool; tire da fila sem agendar (senão sai duplicado). Saiu (PUBLISHED) → tire daqui.
+Pôr ou tirar um vídeo: commit normal no ramo `fila` (`<slug>.mp4` + `<slug>.jpg`; `git rm` para tirar), nunca force-push nele.
+- **vira-lata-da-copa** (`vira-lata-da-copa.mp4` + `.jpg`): era para 06/12 às 10:00; ERROR nas duas redes (Metricool 456095943 e
+  456095965, ainda lá com erro).
+- **cacareco** (`cacareco.mp4` + `.jpg`): agendada para 08/12 às 18:00 nas duas redes (Metricool 458839893 e 458839912). Se der ERROR,
+  continua aqui.
 
 ## Fontes da pesquisa de tendências
 - https://olhardigital.com.br/2026/11/20/internet-e-redes-sociais/tiktok-revela-os-assuntos-que-mais-cresceram-entre-jovens-em-2026
