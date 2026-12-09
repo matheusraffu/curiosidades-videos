@@ -152,6 +152,8 @@ de agendar, marque o item com `feito: AAAA-MM-DD` e registre o tema no `topics.m
      e levada para a inauguração do zoo de SP, ideia do jornalista Itaboraí Martins (o hoaxes.org fala em estudantes), cerca de 100 mil
      votos, mais que qualquer candidato, votos anulados, "voto Cacareco", inspirou o Partido Rinoceronte do Canadá. Agendada sem
      produzir nada (a cota do Metricool já tinha acabado; só sai se o plano for pago até as 18:00).
+   - 09/12: **não foi ao ar.** Os dois posts de 08/12 às 18:00 também deram ERROR ("You have reached your Metricool account limit"):
+     o plano continua o grátis. O vídeo continua na Fila. A rodada de 09/12 parou sem produzir nem agendar (cota esgotada até 01/01).
 
 ## Fila: vídeos prontos que ainda não foram ao ar
 Vídeos finalizados (legendados, QA ok) que o Metricool não publicou. Ficam no ramo `fila`
@@ -162,8 +164,8 @@ o Matheus já reenviou pelo Metricool; tire da fila sem agendar (senão sai dupl
 Pôr ou tirar um vídeo: commit normal no ramo `fila` (`<slug>.mp4` + `<slug>.jpg`; `git rm` para tirar), nunca force-push nele.
 - **vira-lata-da-copa** (`vira-lata-da-copa.mp4` + `.jpg`): era para 06/12 às 10:00; ERROR nas duas redes (Metricool 456095943 e
   456095965, ainda lá com erro).
-- **cacareco** (`cacareco.mp4` + `.jpg`): agendada para 08/12 às 18:00 nas duas redes (Metricool 458839893 e 458839912). Se der ERROR,
-  continua aqui.
+- **cacareco** (`cacareco.mp4` + `.jpg`): era para 08/12 às 18:00; ERROR nas duas redes (Metricool 458839893 e 458839912, ainda lá
+  com erro).
 
 ## Fontes da pesquisa de tendências
 - https://olhardigital.com.br/2026/11/20/internet-e-redes-sociais/tiktok-revela-os-assuntos-que-mais-cresceram-entre-jovens-em-2026
